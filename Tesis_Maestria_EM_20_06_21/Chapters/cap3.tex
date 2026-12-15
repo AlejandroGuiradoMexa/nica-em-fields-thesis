@@ -1,0 +1,63 @@
+\chapter{Experimento MPD-NICA y colaboración MExNICA}
+\label{sec:mpdroot}
+
+
+El proyecto de Nuclotron Ion Collider fAcility (NICA) se está construyendo en el laboratorio JINR(Joint Institute of Nuclear Research) el cual está ubicado en la ciudad de Dubna en la región de Moscú en Rusia. Este proyecto contará con al menos 3 grandes experimentos: Baryonic Matter at Nuclotron (BMN), Spin Physics Detector (SPD) y Multi-Purpose Detector (MPD).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.45]{figures/complex.png}
+    \caption{Esquema del proyecto NICA y sus principales experimentos.}
+    \label{fig:complex}
+\end{figure}
+
+El proyecto de NICA propone realizar estudios con diferentes iones desde protones hasta núcloes de átomos pesados. La energía de colisión en el centro de momentos para colisiones de protones será de hasta $29GeV$. Cuando el experimento empiece a funcionar se colisionarán núcleos de bismuto a $9GeV$ inicialmente. Se espera que el rango de energías será de 3 a 11$GeV$ colisionando núcleos de oro y bismuto.
+
+Se espera estudiar en este rango de energías, las siguientes tareas:
+
+\begin{itemize}
+    \item Fluctuaciones en producción de hadrones evento por evento.
+    \item Correlación femtoscópica
+    \item Flujos directo y elíptico para algunos hadrones.
+    \item Producción de Hiperones.
+    \item Asimetría de carga.
+\end{itemize}
+
+Más información del proyecto NICA se puede obtener directamente de la página web o bien de los árticulos hasta ahora publicados.
+
+En este trabajo solo se enfocó en la física relacionada al MPD. Por lo tanto, enfocándonos unicamente en este experimento, los detectores que aparecen en la documentación oficial del MPD aparecen en la siguiente imagen.
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{figures/MPD-experiment-2.png}
+    \caption{Esquema de algunos detectores del experimento MPD-NICA. }
+    \label{fig:MPD-Experiment}
+\end{figure}
+
+
+Es importante mencionar que como el complejo del experimento aún no está construido todos los análisis se realizan utilizando la paquetería de ROOT en la cual se simulan los detectores del experimento, dicha paquetería se llama MPDROOT. 
+
+
+\section{Colaboración MExNICA y detector BeBe}
+Ademas de todos los detectores que se pueden apreciar en la imagen \ref{fig:MPD-Experiment} se han agregados otros que aún no han sido o están en proceso de ser agregados oficialmente al experimento de MPD-NICA. El trabajo inicial de la colaboración de MExNICA fue proponer, diseñar y realizar simulaciones de un detector forward, al cual se le llamo BeBe(Beam-Beam Counter). Este detector cuenta con 162 celdas y se coloca en las tapas del cílindro formado por los demas detectores. Con una región de pseudorapidez($\eta$) de 1.9 a 3.97.
+
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{figures/BeBe.png}
+    \caption{Esquema del detector BeBe visto de frente, las celdas del plástico centellador son de 5cm de altura y 2cm de ancho. }
+    \label{fig:BeBe}
+\end{figure}
+
+
+
+El detector BeBe será útil para
+generar una señal de activación para identificar y discriminar los eventos de beam-gas, ya sea por un eventos minimum bias o con una centralidad dada. Además, los datos se pueden utilizar para la reconstrucción de observables físicos de interés en colisiones de iones pesados tales como la multiplicidad de partículas cargadas, determinación de centralidad de colisión, ángulo del plano del evento, entre otros.
+
+
+En este corto capítulo se dió una breve introducción sobre el experimento y la presencia de la colaboración mexicana en el experimento de MPD-NICA. Además, es importante mencionar la forma del detector BeBe, ya que en la sección de analísis de flujos se necesita conocer las posiciones y forma del detector para calcular el ángulo del plano del evento.
+

@@ -1,0 +1,413 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Masters/Doctoral Thesis 
+% LaTeX Template
+% Version 2.5 (27/8/17)
+%
+% This template was downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Version 2.x major modifications by:
+% Vel (vel@latextemplates.com)
+%
+% This template is based on a template by:
+% Steve Gunn (http://users.ecs.soton.ac.uk/srg/softwaretools/document/templates/)
+% Sunil Patel (http://www.sunilpatel.co.uk/thesis-template/)
+%
+% Template license:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[
+tikz,
+12pt, % The default document font size, options: 10pt, 11pt, 12pt
+%oneside, % Two side (alternating margins) for binding by default, uncomment to switch to one side
+spanish, % ngerman for German
+singlespacing, % Single line spacing, alternatives: onehalfspacing or doublespacing
+%draft, % Uncomment to enable draft mode (no pictures, no links, overfull hboxes indicated)
+%nolistspacing, % If the document is onehalfspacing or doublespacing, uncomment this to set spacing in lists to single
+%liststotoc, % Uncomment to add the list of figures/tables/etc to the table of contents
+%toctotoc, % Uncomment to add the main table of contents to the table of contents
+%parskip, % Uncomment to add space between paragraphs
+%nohyperref, % Uncomment to not load the hyperref package
+headsepline, % Uncomment to get a line under the header
+chapterinoneline, % Uncomment to place the chapter title next to the number on one line
+%consistentlayout, % Uncomment to change the layout of the declaration, abstract and acknowledgements pages to match the default layout
+%bibliography=toc,     % include bib in toc
+bibliography=toc,     % include bib in toc
+listof=toc,
+]{MastersDoctoralThesis} % The class file specifying the document structure
+
+\usepackage[utf8]{inputenc} % Required for inputting international characters
+\usepackage[T1]{fontenc} % Output font encoding for international characters
+
+\usepackage{mathpazo} % Use the Palatino font by default
+
+\usepackage[backend=bibtex,style=numeric,natbib=true,sorting=none]{biblatex} % Use the bibtex backend with the authoryear citation style (which resembles APA)
+\addbibresource{example.bib} % The filename of the bibliography
+
+%Line spacing
+\renewcommand{\baselinestretch}{1.5}
+
+%%%%%%% EXTRA PACKAGES
+\usepackage{tikz}
+\usetikzlibrary{angles, arrows.meta, quotes}
+\usepackage{amsmath}
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{ragged2e}
+\usepackage{microtype}      % microtypography
+\usepackage{lipsum}
+\usepackage{graphicx}
+\usepackage{lscape}
+\usepackage{subfig}
+\usepackage{cleveref}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{verbatim}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage{wrapfig}
+\usepackage{pgfplots}
+    \pgfplotsset{compat=1.17}
+%\usepackage{subcaption}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{listings}
+\usepackage{color}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{frame=tb,
+  language=Fortran,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%Tikz Style
+
+\tikzset{phasor/.style = { thick,-{Stealth}}}
+\tikzset{angles/.style = {draw, -, angle eccentricity=1,
+                 right, angle radius=30mm}}
+                        
+\tikzset{vecteur/.style={->,thick,color=black,smooth}}
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+
+\usepackage[autostyle=true]{csquotes} % Required to generate language-dependent quotes in the bibliography
+
+%----------------------------------------------------------------------------------------
+%	MARGIN SETTINGS
+%----------------------------------------------------------------------------------------
+
+\geometry{
+	paper=a4paper, % Change to letterpaper for US letter
+	inner=2.5cm, % Inner margin
+	outer=3.8cm, % Outer margin
+	bindingoffset=.5cm, % Binding offset
+	top=1.5cm, % Top margin
+	bottom=1.5cm, % Bottom margin
+	%showframe, % Uncomment to show how the type block is set on the page
+}
+
+%----------------------------------------------------------------------------------------
+%	THESIS INFORMATION
+%----------------------------------------------------------------------------------------
+
+\thesistitle{Estudio de generación y efectos de campos electromagnéticos a energías del experimento NICA} % Your thesis title, this is used in the title and abstract, print it elsewhere with \ttitle
+\supervisor{Dra. María Elena Tejeda Yeomans} % Your supervisor's name, this is used in the title page, print it elsewhere with \supname
+\examiner{} % Your examiner's name, this is not currently used anywhere in the template, print it elsewhere with \examnamae
+\degree{Maestría en Ciencias(Física) } % Your degree name, this is used in the title page and abstract, print it elsewhere with \degreename
+\author{Alejandro Guirado García} % Your name, this is used in the title page and abstract, print it elsewhere with \authorname
+\addresses{} % Your address, this is not currently used anywhere in the template, print it elsewhere with \addressname
+
+%%%Abstract English
+\degreeEnglish{ Master in Science (Physics)}
+\departmentEnglish{Deparment of Physics Research}
+\titleEnglish{Study of the generation and effects of electromagnetic fields at energies of the NICA experiment}
+%%%%%%%%%%%%%
+\subject{Biological Sciences} % Your subject area, this is not currently used anywhere in the template, print it elsewhere with \subjectname
+\keywords{} % Keywords for your thesis, this is not currently used anywhere in the template, print it elsewhere with \keywordnames
+\university{\href{http://www.unison.mx}{Universidad de Sonora}} % Your university's name and URL, this is used in the title page and abstract, print it elsewhere with \univname
+\department{\href{http://www.difus.unison.mx}{Departamento de Investigación en Física}} % Your department's name and URL, this is used in the title page and abstract, print it elsewhere with \deptname
+\group{\href{http://researchgroup.university.com}{Grupo de trabajo de la colaboración MexNICA}} % Your research group's name and URL, this is used in the title page, print it elsewhere with \groupname
+\faculty{\href{http://faculty.university.com}{}} % Your faculty's name and URL, this is used in the title page and abstract, print it elsewhere with \facname
+
+\AtBeginDocument{
+\hypersetup{pdftitle=\ttitle} % Set the PDF's title to your title
+\hypersetup{pdfauthor=\authorname} % Set the PDF's author to your name
+\hypersetup{pdfkeywords=\keywordnames} % Set the PDF's keywords to your keywords
+}
+
+\begin{document}
+
+\frontmatter % Use roman page numbering style (i, ii, iii, iv...) for the pre-content pages
+
+\pagestyle{plain} % Default to the plain heading style until the thesis style is called for the body content
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\definecolor{navy}{rgb}{0,0,128}
+\begin{titlepage}
+	%\tgherosfont
+	\centering
+	\vspace{-10pt}
+
+\begin{minipage}{\textwidth}
+  \begin{minipage}[b]{0.35\textwidth}
+  \begin{wrapfigure}{l}{0.5\textwidth}
+\centering
+    \includegraphics[width=3cm]{figures/logounison.png}
+\vspace{-10pt}
+\end{wrapfigure}
+\hfill
+    \begin{tabular}{l} 
+    \\
+\Large\textsc{Universidad de Sonora}\\
+\Large\textsc{División de Ciencias Exactas y Naturales}\\
+\Large\textsc{Departamento de Investigación en Física} \\     
+\end{tabular}
+    \end{minipage}
+\end{minipage}
+
+\vfill
+
+
+
+{\Large \color{ctcolortitle}\textsc{\ttitle} \\[10mm]}
+
+
+\vfill
+
+Una tesis presentada a la Universidad de Sonora \\
+
+para la obtención del Título de \\
+
+Maestro en Ciencias (Física) \\~\\
+
+por \\~\\~\\
+
+{\Large \textsc{ \authorname}} \\~\\
+
+bajo la dirección de \\~\\ 
+\supname \\
+
+\vfill
+
+%y la codirección del \\~\\ \thesisSecondSupervisor \\
+
+
+ \vfill
+  Hermosillo, Sonora, 2021\\
+\end{titlepage}
+
+%----------------------------------------------------------------------------------------
+%	DECLARATION PAGE
+%----------------------------------------------------------------------------------------
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUOTATION PAGE
+%----------------------------------------------------------------------------------------
+
+%\vspace*{0.2\textheight}
+
+%\noindent\enquote{\itshape Thanks to my solid %academic training, today I can write hundreds %of words on virtually any topic without %possessing a shred of information, which is %how I got a good job in journalism.}\bigbreak
+
+%\hfill Dave Barry
+
+%----------------------------------------------------------------------------------------
+%	ABSTRACT PAGE
+%----------------------------------------------------------------------------------------
+\let\cleardoublepage\clearpage
+\begin{abstract}
+\addchaptertocentry{\abstractname} % Add the abstract to the table of contents
+Los campos electromagnéticos a energías del experimento MPD-NICA son intensos del orden de una décima de la masa del Pión al cuadrado. En unidades del sistema internacional esto es aproximadamente $10^{12}$ T. En el momento inicial de la colisión, el cual en el modelo de UrQMD está dado por la condición de tráslape total de los núcleos, los campos electromagnéticos tienen el mismo comportamiento que en estudios previos a energías del RHIC y LHC, con diferencia en 1 y 2 ordenes de magnitud en la intensidad. El estudio de la evolución temporal de los campos electromágneticos, presenta resultados similares con los obtenidos a energías del RHIC y LHC, con la diferencia que la duración de los campos electromágneticos son de uno y dos órdenes de magnitud mayor, respectivamente. Al agregar las ecuaciones de los campos electrmágneticos de Lienard-Wiechert en la dinámica de UrQMD siguiendo el modelo  nativo implementado, los resultados demostraron que a energías del experimento MPD-NICA los campos electromagnéticos no influyen en la evolución de los flujos de partículas, principalmente en el flujo directo y elíptico.  
+\end{abstract}
+%***************************************************
+
+
+\begin{abstractEnglish}
+\addchaptertocentry{\abstractnameEnglish} % Add the abstract to the table of contents
+The electromagnetic fields at energies of the MPD-NICA experiment are very strong of the order of one tenth of the mass of the Pion squared. In the international system of units this is approximately $ 10^{12}$ T. At the initial moment of the collision, which in the UrQMD model is given by the total overlap condition of the nuclei, the electromagnetic fields have the same behavior as in previous studies at RHIC and LHC energies, with a difference of 1 and 2 orders of magnitude in intensity. The study of the temporal evolution of electromagnetic fields presents similar results with the works for RHIC and LHC energies, with the difference that the duration of the electromagnetic pulse is one and two orders of magnitude larger, respectively. By adding the Lienard-Wiechert electromagnetic field equations in the UrQMD dynamics following the implemented native model, the results showed that at energies of the MPD-NICA experiment the electromagnetic fields do not influence the evolution of the particle flows, mainly the direct and elliptical flow.
+\end{abstractEnglish}
+
+%***************************************************
+
+%----------------------------------------------------------------------------------------
+%	ACKNOWLEDGEMENTS
+%----------------------------------------------------------------------------------------
+
+\begin{acknowledgements}
+\addchaptertocentry{\acknowledgementname} % Add the acknowledgements to the table of contents
+
+Gracias a mi familia, por ser lo suficientemente pacientes siempre. Por su apoyo incondicional y darme el tiempo para poder desarrollarme en esta área de la ciencia. 
+
+A mi pareja Rocío, por siempre darme ánimos en los momentos buenos y malos. Por estar presente en todas las etapas de este trabajo y anterior a este.
+
+A mis amigos, Carolina y Hedwin que hicieron que el posgrado fuera divertido y no tan estresante. A Luis por ser un compañero para resolver dudas y plantear problemas nuevos.
+
+A mi asesora Malena, por darme la oportunidad de estar en el grupo de trabajo de la colaboración MexNICA y por su apoyo en los principios de la licenciatura en Física.
+
+Al departamento de investigación en Física por tener las instalaciones necesarias para poder completar este grado académico. A las secretarias del departamento por estar con buena disposición siempre y a los profesores del grupo de altas energías por brindarme su apoyo siempre que fue necesario.
+
+Al grupo de trabajo de Oleg Rogachevsky por permitirme trabajar con ellos en el programa de verano del laboratorio de investigación en ciencias nucleares (JINR). A David, Nurbahit, Demezhan y Ramazaán por orientarme y ayudarme en práctimente todo lo necesario. Y al laboratorio  por aportar el dinero suficiente para pagar los gastos de manutención, vivienda y vuelos.
+
+Por último, gracias a CONACyT por el apoyo económico para poder dedicarme de tiempo completo a este trabajo y a su vez obtener el grado de maestría.
+\end{acknowledgements}
+
+%----------------------------------------------------------------------------------------
+%	LIST OF CONTENTS/FIGURES/TABLES PAGES
+%----------------------------------------------------------------------------------------
+
+\tableofcontents % Prints the main table of contents
+
+\listoffigures % Prints the list of figures
+
+\listoftables % Prints the list of tables
+
+%----------------------------------------------------------------------------------------
+%	ABBREVIATIONS
+%----------------------------------------------------------------------------------------
+
+\begin{abbreviations}{ll} % Include a list of abbreviations (a table of two columns)
+
+%\textbf{} & \textbf{} \textbf{} \textbf{}\\
+% & \\
+\textbf{NICA} & \textbf{N}uclotron \textbf{I}on \textbf{C}ollider f\textbf{A}cility\\
+ & Acelerador de partículas que está siendo construido en JINR.  \\
+\textbf{MPD} & \textbf{M}ulti \textbf{P}urpose \textbf{D}etector\\
+ & Detector Multi-Propósito\\
+ \textbf{BMN} &  \textbf{B}aryonic \textbf{M}atter at \textbf{N}uclotron  \\
+ & Materia Bariónica en el Nucleotrón\\
+ 
+\textbf{SPD}& \textbf{S}pin \textbf{P}hysics \textbf{D}etector \\
+ & Detector para la Física del Spin\\
+\textbf{UrQMD} & \textbf{U}ltra relativistic \textbf{Q}uantum \textbf{M}olecular  \textbf{D}ynamics\\
+ &Mecánica Cuántica Molécular Ultra Relativista \\
+\textbf{MexNICA} & \textbf{Mex}ican collaboration at the \textbf{NICA} facility\\
+ & Colaborción Mexicana en el complejo NICA\\
+\textbf{BeBe} & \textbf{Be}am \textbf{Be}am Counter\\
+ & Detector de Monitoreo de Haz\\
+\textbf{JINR} & \textbf{J}oint \textbf{I}nstitute of \textbf{N}uclear \textbf{R}esearch\\
+ & Instituto Conjunto de Investigación Nuclear\\
+
+
+\end{abbreviations}
+
+%----------------------------------------------------------------------------------------
+%	PHYSICAL CONSTANTS/OTHER DEFINITIONS
+%----------------------------------------------------------------------------------------
+\begin{constants}{lr@{${}={}$}l} % The list of physical constants is a three column table
+
+% The \SI{}{} command is provided by the siunitx package, see its documentation for instructions on how to use it
+
+Constante de estructura fina & $\alpha_{EM}$ & 1/137 \\
+Permitividad eléctrica & $\epsilon_{0} $& 1\\
+Permeabilidad magnética& $\mu_{0} $& 1\\
+%Constant Name & $Symbol$ & $Constant Value$ with units\\
+\end{constants}
+\textit{Todos los valores de constantes están en unidades naturales ($\hbar=c= k_{b}=1$).}
+
+%----------------------------------------------------------------------------------------u
+%	SYMBOLS
+%----------------------------------------------------------------------------------------
+
+\begin{symbols}{ll} % Include a list of Symbols (a three column table)
+
+$El_{1}$+$El_{2}$, $El_{1}$-$El_{2}$, $El_{1}El_{2}$ & Colisión de núcleos de elementos $El_{1}$ y $El_{2}$\\
+$\sqrt{s_{NN}}$ & Energía de colisión en el centro de momentos por nucléon\\
+eV & Energía necesaria para mover un electrón de un punto $A$\\
+&a un punto $B$ con una diferencia de potencial igual a $1 $ V  \\
+&En unidades del sisterna internacional es igual a $1.602^{-19}$ J.\\
+G & Prefijo griego "giga" que indica un factor de $10^{9}$.\\
+T & Unidad de inducción magnética del sistema internacional\\
+&de unidades.\\
+$gauss$ & Unidad de inducción magnética del sistema cegesimal\\
+&de unidades ($gauss$ = $10^{-4}$ $\approx 10^{14}$ eV ).\\
+\addlinespace % Gap to separute the Roman symbols from the Greek
+
+
+\end{symbols}
+
+%----------------------------------------------------------------------------------------
+%	DEDICATION
+%----------------------------------------------------------------------------------------
+
+%\dedicatory{dedicatoria}
+
+%----------------------------------------------------------------------------------------
+%	THESIS CONTENT - CHAPTERS
+%----------------------------------------------------------------------------------------
+
+\mainmatter % Begin numeric (1,2,3...) page numbering
+
+\pagestyle{thesis} % Return the page headers back to the "thesis" style
+
+% Include the chapters of the thesis as separate files from the Chapters folder
+% Uncomment the lines as you write the chapters
+
+\include{Chapters/cap1}
+\include{Chapters/cap2}
+%\include{Chapters/cap3} %NICA 
+\include{Chapters/cap4}
+\include{Chapters/cap5}
+\include{Chapters/cap6}
+\include{Chapters/cap7}
+
+
+
+
+%\include{Chapters/Chapter2} 
+%\include{Chapters/Chapter3}
+%\include{Chapters/Chapter4} 
+%\include{Chapters/Chapter5} 
+
+%----------------------------------------------------------------------------------------
+%	THESIS CONTENT - APPENDICES
+%----------------------------------------------------------------------------------------
+
+\appendix % Cue to tell LaTeX that the following "chapters" are Appendices
+
+% Include the appendices of the thesis as separate files from the Appendices folder
+% Uncomment the lines as you write the Appendices
+
+\include{Appendices/Apendice_codigos}
+%\include{Appendices/AppendixB}
+\include{Appendices/Apendice_MFURQMD}
+\include{Appendices/ApendicePLANODELEBENTO}
+%----------------------------------------------------------------------------------------
+%	BIBLIOGRAPHY
+%--------------------------------------------------------------------------------
+
+\printbibliography
+%\bibliographystyle{unsrt}
+%\bibliography{example}
+
+
+%----------------------------------------------------------------------------------------
+
+\end{document}  

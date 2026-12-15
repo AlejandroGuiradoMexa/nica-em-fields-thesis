@@ -1,0 +1,65 @@
+\chapter{Desarrollo del plano del evento}
+\label{Ape:planovento}
+Por ejemplo, definiendo una cantidad arbitraria
+ $r(\phi)$, la cual puede ser $P_T$/d$\phi$ donde $dP_T$ es el momento transversal total de partículas emitidas en ángulo azimutal $\phi$.  Experimentalmente, esta función puede ser construida por datos. Expandiendo en series de Fourier la distribución de momento transverso en función del ángulo polar
+
+ \begin{align}
+     r(\phi) = \frac{x_0}{2\pi} + \frac{1}{\pi} \sum_{n=1}^{\infty}[ x_{n}\cos(n\phi)+y_{n}\sen(n\phi)  ] \label{eq:Fourier}
+ \end{align}
+ 
+ 
+Como sabemos para el análisis de Fourier, los coeficientes en la expansión de Fourier son integrales con peso proporcional a cosenos y senos. Con el análisis anterior podemos encontrar una ecuación más general para describir la distribución de ángulos azimutales para partículas en energía, momento transversal y región de rapidez. Definir una función r $ (\phi) $ como $ E \frac {d ^ {3} N} {d ^ {3} p} $. Aquí, consideramos la $E$ como la energía, $ N $ una cantidad medible, $p$ como los tres momentos de cada partícula y el ángulo ahora se mide en otro plano con el ángulo $ \phi - \Psi_{RP} $. Este cambio de plano es muy importante ya que estamos teniendo en cuenta el plano de reacción del evento ($ \Psi_ {RP} $) y el ángulo ($ \phi $) de cada partícula que se encuentra en el plano $ xy $.
+
+
+
+Para facilitar el cálculo es común reformular la integral sobre el impulso de una partícula en términos de rapidez y momentos transversales. Entonces necesitamos calcular el determinante jacobiano, pero primero las ecuaciones de transformación son:
+
+\begin{align}
+    p_{x} &= p_T \cos(\theta)\nonumber \\
+        p_{y} &= p_T \cos(\theta)\nonumber \\
+    p_{z} &= \sqrt{ p_{T}^{2} + m^{2}} \senh(y) 
+\end{align}
+Para simplificar, usamos el ángulo $ \theta $ en lugar de $ \phi - \Psi_ {RP} $.
+El jacobiano es:
+
+\begin{align}
+J(p_x,p_y,p_z)_{ p_{T}, \theta , y}&  =  
+\begin{vmatrix}
+\notag
+\frac{\partial  [ p_x,p_y,p_z]  }{\partial[ p_T, \theta, y ]}
+\end{vmatrix} \\
+&= p_{T} \cosh(y)\sqrt{p_{T}^2 + m^2} \label{eq:jacob}
+\end{align}
+
+Como estamos considerando las partículas como partículas libres sin ningún potencial específico que actúe sobre ellas, el vector de 4 momentos pierde un grado de libertad \cite{EPA_METHOD6}, podemos reescribirlo como $ p ^ {3} = p (p_x, p_y, p_z) = p (p_ {T}, y) $.
+%%%DESRROLLO DE LO QUE DIJE ANTES%%%%%%
+Entonces la masa transversal y la energía se definen como:
+\begin{align}
+    m_{T} &= \sqrt{p_{T}^2 + m^2} \nonumber\\
+    E & = \cosh(y)m_{T}
+\end{align}
+El Jacobiando de la ecuación \ref{eq:jacob} se reduce a:
+\begin{equation}
+     J(p_x,p_y,p_z)_{ p_{T}, \theta , y} =   p_{T} E
+\end{equation}
+Ahora podemos calcular los coeficientes de la expansión de Fourier de la distribución azimutal (\ref{distr})
+
+\begin{align}
+    x_0 &= \int_{D} E \frac{d^{3}N}{d^{3}p} d\theta \nonumber\\
+    & = \int_{D} E \frac{d^{3}N}{  p_{T} E dp_{T} d\theta dy } d\theta \nonumber\\
+    & = \frac{d^{2}N}{p_{T}dp_{T}dy} \Big |_{D} \label{eq:x0}
+\end{align}
+
+
+El coeficiente $ x_0 $ está determinado por la ecuación \ref{eq:x0} que se valora en el dominio D = D ($ p_T $, $ y $) pero para las siguientes ecuaciones expresamos sin la evaluación.
+Ahora para los coeficientes $ x_n $ y $ y_n $.
+
+\begin{align}
+    x_{n} & = \int_{D} E \frac{d^{3}N}{d^{3}p} \cos(n\theta) d\theta \nonumber\\
+    & =  \frac{d^{2}N}{p_{T}dp_{T}dy} \Bigg[  \frac{ \int_{D} E \frac{d^{3}N}{d^{3}p} \cos(n\theta) d\theta }{\int_{D} E \frac{d^{3}N}{  p_{T} E dp_{T} d\theta dy } d\theta }\Bigg] \nonumber \\
+    & = \frac{d^{2}N}{p_{T}dp_{T}dy} \langle \cos(n\theta) \rangle \nonumber\\
+    y_{n} & = \frac{d^{2}N}{ p_{T}  dp_{T} d\theta dy } \langle \sen(n\theta) \rangle \label{eq:Coefficients}
+\end{align}
+
+Recordando que la fuente de partículas es simétrica con
+con respecto al plano de reacción, los coeficientes $ y_n $ son cero y el promedio está sobre todas las partículas en el rango de rapidez y momento transversal deseado. Conectando las ecuaciones \ref{eq:x0} y \ref {eq:Coefficients} en la ecuación \ref{eq:Fourier} y recordando que el ángulo $ \theta = \phi - \Psi_ {RP}$. La distribución del ángulo azimutal se presenta en el trabajo de tesis (\ref{distr}).

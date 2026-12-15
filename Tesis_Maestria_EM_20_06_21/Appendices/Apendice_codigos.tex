@@ -1,0 +1,31 @@
+% Appendix Template
+
+\chapter{Códigos} % Main appendix title
+
+\label{Apendice:codigos} % Change X to a consecutive letter; for referencing this appendix elsewhere, use \ref{AppendixX}
+
+
+En este apéndice se comentarán los códigos desarrollados para producir las gráficas de este trabajo. Todos los códigos están disponibles en mi cuenta de github: AlejandroGuiradoMexa. Básicamente, están en dos repositorios. En el repositorio de Magnetic-Fields-RHIC se encuentran los siguientes códigos:
+\begin{itemize}
+
+\item \textbf{urqmdtoroot.C}: Esta macro permite leer el archivo de sálida test.f13 o test.f14 de UrQMD para guardar las propiedades de las partículas y de la colisión en un arbol de ROOT.
+
+    \item \textbf{MagneticField OutReacionPlane.C}: Permite calcular la evolución temporal de la intensidad de los campos magnéticos en dirección perpendicular al plano de la reacción utilizando la sálida de la macro urqmdtoroot.C.
+    
+    \item \textbf{ MagneticField TemporalOutReacionPlaneGIF.C}: En esta macro se crea un GIF de la evolución temporal de la intensidad de los campos magnéticos en el plano transverso utilizando la sálida de la macro urqmdtoroot.C.
+    
+\item \textbf{MagneticField TemporalEvolution.C}: Esta macro nos permite obtener la evolución temporal de los campos magnéticos en dirección $x$, $y$ y $z$ utilizando la sálida de la macro urqmdtoroot.C.
+
+\item \textbf{MagneticField y CentralityBin.C}: Esta macro nos permite obtener la evolución temporal de los campos magnéticos en dirección $y$ en rangos de parámetro de impacto utilizando la sálida de la macro urqmdtoroot.C.
+\end{itemize}
+
+En el repositorio de FlowsAnalysisNICA se encuentran los códigos relacionados al análisis del ángulo del plano del evento y de los flujos de momentos. Para correr las siguientes macros, es necesario tener la sálida de la macro runMC.C de la paquetería MPDROOT, la cual simula los detectores del experimento MPD-NICA.
+
+\begin{itemize}
+    \item \textbf{EventPlaneAngleDifWeights.C}: Calcula el ángulo del plano del evento utilizando como peso el momento transverso, la energía perdida y la multiplicidad obtenida de los hits del detector BeBe.
+    
+    \item \textbf{EventPlaneAnglePrimaryTracks.C}: Calcula el ángulo del plano del evento utilizando como peso el momento transverso de las trazas de Monte Carlo en el rango de pseudorapidez del detector BeBe.
+    
+    \item \textbf{EventPlaneAngleResolution.C}: Calcula la resolución del ángulo del plano del evento utilizando como peso el momento transverso, la energía perdida y la multiplicidad obtenida de los hits del detector BeBe.
+    
+\end{itemize}

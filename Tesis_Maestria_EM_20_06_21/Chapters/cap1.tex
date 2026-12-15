@@ -1,0 +1,147 @@
+\chapter{Introducción}
+\label{sec:intro}
+
+
+
+
+Este trabajo se enmarca en el ámbito de la Física de Altas Energías, en el cual se considera que al colisionar iones a velocidades cercanas a la velocidad de la luz, se puede estudiar la materia en condiciones extremas de densidad y temperatura \cite{WEB:cern-heavyions-qgp}. Esto ha motivado a desarrollar diversas teorías y modelos que a su vez están respaldadas por experimentos en los cuales se analizan los productos de las colisiones de diferentes partículas. Fundamentalmente, se pueden estudiar todos los procesos relacionados a las interacciones de las partículas elementales con el Modelo Estándar, aunque existen diversas teorías más allá de dicho modelo, este suele ser el punto de partida \cite{thomson_2013}. El presente trabajo de tesis estudia de manera indirecta las propiedades de la materia nuclear al colisionar núcleos de elementos pesados como oro y bismuto. Los núcleos están compuestos por partículas subatómicas: protones y neutrones, los cuales, están formados por quarks y gluones. En colisiones de núcleos a velocidades cercanas a la de la luz la materia que está interactuando está formada de quarks y gluones \cite{physicsqgp}. Al colisionar con tanta energía se crea el estado de la materia que actualmente se conoce como el Plasma de Quarks y Gluones (QGP, por sus siglas en inglés). En este peculiar estado de la materia, los quarks y gluones se encuentran desconfinados, aunque interactuando fuertemente, lo cual es de suma importancia para los modelos teóricos \cite{book-qgp}.  
+
+
+
+
+\section{Física de altas energías} 
+
+La forma más simple de imaginarse una colisión de núcleos es como si se colisionarán dos partículas esféricas que se destruyen al momento de colisionar y los fragmentos son expulsados en todo el espacio.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale = 0.6]{figures/collision.jpeg}
+    \caption{Ilustración de una colisión de núcleos.}
+    \label{fig:Intro:colision}
+\end{figure}
+
+En la jerga del área de altas energías al espacio de ambos núcleos que colisionan (parte roja de la figura \ref{fig:Intro:colision}) se le llama bola de fuego en la mayoría de ilustraciones, diagramas, desarrollos teóricos, etc. Por convención se selecciona la dirección del haz en dirección $z$ y la dirección de separación entre ambos núcleos es en dirección $x$, a esta separación se le llama parámetro de impacto $b$, el cual se comentará mas adelante en este trabajo. La dirección del haz y la dirección del parámetro de impacto forma el plano $xz$, al cual se le llama el plano de la reacción, mientras que el plano formado por la dirección perpendicular al plano de la reacción y la dirección del parámetro de impacto, es decir el plano $xy$ se le llama el plano transverso. Además, una colisión se suele representar como $El_{1}$+$El_{2}$, $El_{1}$-$El_{2}$, $El_{1}El_{2}$  donde $El_{1}$ y $El_{2}$ son los elementos a colisionar.
+Otros conceptos importantes se irán explicando a lo largo del trabajo.
+
+Actualmente existen diversos experimentos en el área de Física de Altas Energías, en los cuales se colisionan núcleos en diferentes escenarios y con diferentes detectores, con el objetivo de analizar propiedades y fenómenos diferentes. Por citar algunos, está el experimento del Gran Colisionador de Hadrones (LHC, por sus siglas en inglés) en el cual se colisionan núcleos a energías del orden de TeV \cite{WEB:LHC}, el colisionador de Iones Pesados a Velocidades Relativistas (RHIC, por sus siglas en inglés) que colisionan núcleos en el orden de cientos de GeV \cite{WEB:rhic}, y el experimento del Detector Multi-Propósito (MPD-NICA, por sus siglas en inglés) en el que se colisionarán núcleos a energías intermedias de alrededor de $9$ GeV \cite{WEB:NICA}. Antes de comenzar a describir algunos conceptos relevantes relacionados a este trabajo, es interesante ver el diagrama de fase de la materia nuclear al variar la temperatura y la densidad bariónica.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=1.2]{figures/phase.jpg}
+    \caption{Diagrama de fase de la materia nuclear en distintos experimentos de Física de altas energías. }
+    \label{fig:Intro:DiagFase}
+\end{figure}
+
+Como se puede notar en la imagen (\ref{fig:Intro:DiagFase}) cada experimento se enfoca en estudiar distintas regiones del diagrama de fase de la materia nuclear. Esto permite estudiar la materia bariónica en sus distintos estados y cambios de fase. Faltan regiones por estudiar y en las regiones que actualmente se estudian aún se tienen muchas preguntas abiertas \cite{kharzeev2001hadron}.
+
+En el área de Física de Altas Energías se estudian las interacciones de las partículas fundamentales y su conexión con el universo temprano. En el caso de colisiones de núcleos, la velocidad de los núcleos y por ende de los protones y neutrones está dada por un complejo de máquinas que logran acelerarlos a velocidades cercanas a los de la luz. Haciendo un cálculo simple considerando que los nucleones solo viajan en la dirección paralela al haz, la cual usualmente se selecciona en dirección $z$, la velocidad a la que colisionan unicamente es dependiente de la energía de colisión \cite{mi-thesis}.
+
+\begin{equation}
+ v =  \sqrt{    1- \left( \frac{2m_{p}   }{\sqrt{s_{NN}}}\right)^2}  
+\end{equation}
+
+Donde la velocidad es adimensional, con el entendido que está dividida por la velocidad de la luz, siendo entonces que la velocidad está restringida a tener valores entre 0 y 1. La masa del protón ($m_{p}$) es igual a 0.938 GeV y la energía de colisión en el centro de masa ($\sqrt{s_{NN}}$) en GeV.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{figures/vel.png}
+    \caption{Gráfica ilustrativa para mostrar la dependencia de la energía de colisión y la velocidad, considerando que colisionan dos protones a la misma velocidad relativista y en el centro de masa.}
+    \label{fig:velvsE}
+\end{figure}
+  Es interesante notar como en el rango de aproximadamente $3$ GeV la velocidad a la que se mueven los protones no es ni la mitad de la velocidad de la luz, pero aumenta muy rapidamente y para una energía de colisión de $20$ GeV ya es muy cercana a la velocidad de la luz. 
+
+
+
+
+ En este trabajo se estudian principalmente los campos magnéticos y sus posibles efectos en algunos observables como son: los flujos de partículas. Estudios previos se han reportado sobre la caracterización de los campos electromagnéticos a energías de otros experimentos, principalmente de los experimentos LHC y RHIC. La caracterización temporal de los campos electromagnéticos se pueden encontrar en \cite{EM-WeiTian,EM-EvolutionTime,Skokov-timeEvol}. Estos resultados se obtuvieron con distintos generadores de eventos, pero utilizando el mismo modelo teórico que el que se implementa en este trabajo, por lo que son sumamente útiles para comparar resultados aunque la energía de colisión es mucho menor. También, se ha estudiado el comportamiento de los campos electromagnéticos evento por evento en el momento inicial de la colisión \cite{Skokov-InitialTime, EM-WeiTian}.
+ 
+ Para lograr esto se simularon las condiciones experimentales del proyecto MPD-NICA utilizando un generador de eventos y en el contexto del experimento MPD-NICA  \cite{WEB:MPD}, se utiliza la paquetería MPD-ROOT, la cual aún está en desarrollo. 
+ 
+ 
+\label{sec:mpdroot}
+
+\section{Experimento MPD-NICA }
+El acelerador de partículas se está construyendo en el Instituto Conjunto de Investigación Nuclear (JINR, por sus siglas en inglés) \cite{WEB:JINR} el cual está ubicado en la ciudad de Dubna en la región de Moscú en Rusia. Este proyecto contará con al menos 3 grandes experimentos: materia bariónica en el nucleotrón (BMN, por sus siglas en inglés) \cite{WEB:BMN}, detector de física del spin (SPD, por sus siglas en inglés) \cite{WEB:SPD} y el detector multipropósito (MPD, por sus siglas en inglés)
+\cite{WEB:MPD}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.45]{figures/complex.png}
+    \caption{Esquema del proyecto NICA y sus principales experimentos.}
+    \label{fig:complex}
+\end{figure}
+
+El proyecto de NICA propone realizar estudios con diferentes iones desde protones hasta núcleos de átomos pesados. La energía de colisión en el centro de masa para colisiones de protones será de hasta $29$ GeV. Cuando el experimento empiece a funcionar se colisionarán núcleos de bismuto a $9$ GeV inicialmente. Se espera que el rango de energías será de 3 a 11 GeV colisionando núcleos de oro y bismuto \cite{WEB:NICA}.
+
+Se espera estudiar en este rango de energías, las siguientes tareas:
+
+\begin{itemize}
+    \item Fluctuaciones en producción de hadrones evento por evento.
+    \item Correlación femtoscópica
+    \item Flujos directo y elíptico para algunos hadrones.
+    \item Producción de Hiperones.
+    \item Asimetría de carga.
+\end{itemize}
+
+Más información del proyecto NICA se puede obtener directamente de la página web o bien de los árticulos hasta ahora publicados \cite{WEB:NICA,WEB:MPD}. Este trabajo solo se enfocó en la física relacionada al MPD. Por lo tanto, enfocándonos unicamente en este experimento, los detectores que aparecen en la documentación oficial del MPD aparecen en la siguiente imagen \cite{WEB:NICA}.
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{figures/MPD-experiment-2.png}
+    \caption{Esquema de algunos detectores del experimento MPD-NICA. }
+    \label{fig:MPD-Experiment}
+\end{figure}
+
+
+Es importante mencionar que como el complejo del experimento aún no está construido, todos los análisis se realizan utilizando la paquetería de ROOT en la cual se simulan los detectores del experimento, dicha paquetería se llama MPDROOT \cite{paper-mpdroot}. La ubicación del detector BeBe se puede apreciar en la siguiente imagen.
+
+\begin{figure}[H]
+\centering
+   \includegraphics[width=0.6\textwidth]{figures/bebe_ubi.png}
+   \caption{Ilustración de los detectores propuestos en el MPD \cite{gabyBeBe}.}
+   \label{fig:Bebe_ubiPos}
+   \end{figure}
+   
+   Algunos de los principales detectores del MPD son:
+   \begin{itemize}
+           \item \textbf{TPC:} Cámara de proyección temporal. De sus siglas en inglés, Time Projection Chamber.
+    \item \textbf{ZDC:} Calorímetro de cero grados. De sus siglas en inglés, Zero Degree Calorimeter.
+    \item \textbf{TOF:} Sistema de medición de tiempo de vuelo. De sus siglas en inglés, Time of Flight system.
+    \item \textbf{ECal:} Calorímetro electromagnético.
+     \item \textbf{BeBe:} Detector de monitoreo de haz. De sus siglas en inglés, Beam-beam monitoring detector.
+     \item \textbf{miniBeBe:} Sistema despertador diseñado para el experimento MPD-NICA.
+   \end{itemize}
+   
+\subsection{Colaboración MExNICA y detector BeBe}
+Los detectores que se pueden apreciar en la Figura \ref{fig:MPD-Experiment} se han propuesto para formar parte oficial del experimento de MPD-NICA, entre otros que no aparecen y que están en proceso de revisión. El trabajo inicial de la colaboración de MExNICA fue proponer, diseñar y realizar simulaciones de un detector forward, al cual se le llamo BeBe (Beam-Beam Counter). Como se muestra en la Figura \ref{fig:BeBe}, este detector cuenta con 162 celdas y se coloca en las tapas del cílindro formado por los demás detectores. Con una región de pseudorapidez ($\eta$) de 1.9 a 3.97 \cite{ BeBe}.
+
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{figures/BeBe.png}
+    \caption{Esquema del detector BeBe visto de frente, las celdas del plástico centellador son de 5 cm de altura y 2 cm de ancho \cite{BeBe}. }
+    \label{fig:BeBe}
+\end{figure}
+
+
+
+El detector BeBe será útil para
+generar una señal de activación para identificar y discriminar los eventos de beam-gas, ya sea por eventos minimum bias\footnote{Minimum bias: Se refiere a que los eventos son simulados con un parámetro de impacto obtenido por el método de Glauber entre 0 y la suma de los radios de ambos elementos a colisionar \cite{WEB:proyectomcglauber}. }. o con una centralidad dada. Además, los datos se pueden utilizar para la reconstrucción de observables físicos de interés en colisiones de iones pesados tales como la multiplicidad de partículas cargadas, determinación de centralidad de colisión, ángulo del plano del evento, entre otros \cite{BeBe}.
+La versión del detector BeBe que se utilizó en este trabajo para el cálculo del ángulo del plano del evento consiste en un panel de 162 celdas hexagonales del mismo tamaño, las cuales forman 6 anillos. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.65]{figures/YvsX-bmd-rings(1).pdf}
+    \caption{Distribución de partículas cargadas capturadas en cada uno de los anillos de BeBe. Vista en el plano \textit{X-Y} \cite{thesis-Luis}.}
+    \label{fig:detectorBeBe_Rings}
+\end{figure}
+
+
+ En el capítulo 2, se discute acerca del generador de eventos utilizado en este trabajo, se explica brevemente como funciona la dinámica y la localización de los nucleones. Además, explica de forma resumida la dinámica utilizada en el generador para la propagación de hadrones y mesones.
+ En el capítulo 3, se explica el desarrollo necesario para llegar a las ecuaciones de campos electromagnéticos de Lienard-Wiechert y como se reescriben en términos de los momentos para poder calcular los campos electromagnéticos con los archivos de sálida de UrQMD. En el capítulo 4, se comenta la idea de donde surgen los conceptos del ángulo del plano del evento, la resolución del plano del evento y los flujos de momentos, principalmente el flujo directo y elíptico. Por último, en el capítulo 5 se presentan los resultados de este trabajo.

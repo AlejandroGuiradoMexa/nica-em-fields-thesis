@@ -1,0 +1,162 @@
+
+
+\chapter{Manual para agregar las ecuaciones de campos electromagnéticos de Lienard-Wiechert al modelo de UrQMD}
+
+
+\section{Introducción}
+
+
+UrQMD es un programa codificado en Fortran, que tiene como objetivo simular principalmente colisiones de iones pesados para una amplia gama de energías.
+
+Siendo más específico, la motivación para esto es la oportunidad única de investigar la ecuación de estado.
+de materia nuclear y la búsqueda de transiciones de fase (como la transición de fase del gas líquido o del plasma de quark gluón (QGP)) y la posible restauración de la simetría quiral \cite{UrQMD-1}. 
+
+
+\section{Comentarios sobre el código de UrQMD}
+
+Aquí, describo brevemente algunos archivos que incluyen el modelo UrQMD.
+Esos son:
+
+\begin{itemize}
+    \item cascinit.f90: Genera la posición de los nucleones dentro del núcleo utilizando la implementación de Monte Carlo Glauber con las variables predeterminadas para la distribución de densidad \cite{MonteCarloGlauber-Modern}.
+    \item init.f90: Ejecuta algunas subrutinas de cascinit.f90 y aquí se implementan la transformación del marco de referencia.
+    
+    \item propto.f90: Propagación de partículas utilizando el modelo descrito en el siguiente capítulo.
+    \item colload.f90: Módulo para calcular las colisiones después de que se haya realizado la propagación para cada paso de tiempo. El modelo de colisión se describe en artículos de UrQMD \cite{WEB:urqmd}.
+    \item urqmd.f90: Módulo principal para llamar a todas las funciones y subrutinas implementadas en los archivos UrQMD.
+\end{itemize}
+Los cambios de los archivos se mostrarán después de la descripción del modelo para calcular los campos electromagnéticos y alguna información general de la teoría del transporte en UrQMD.
+
+\section{Modelo de propagación en UrQMD}
+
+En el modelo UrQMD, los nucleones están representados por distribuciones de densidad en forma de Gauss:
+
+\begin{align}
+    \phi(\mathbf{r}_{i},t) = \left(  \frac{2\alpha}{\pi} \right)^{\frac{3}{4}} exp\bigg[ -\alpha(\mathbf{r}_{j}- \mathbf{r0}_{j}(t) )^{2} + \frac{i}{\hbar}\mathbf{p}_{j}(t)\mathbf{r}_{j}  \bigg]\label{eq:densityDistAPend}
+    \end{align}
+    
+La función de onda del núcleo se define como la función de onda producto de todos los nucleones del núcleo.
+
+\begin{align}
+    \Phi = \prod\limits_{j} \phi(\mathbf{r}_{j}, \mathbf{p}_{j},t)
+\end{align}
+Hasta ahora, cada núcleo debe cumplir con estas restricciones:
+\begin{itemize}
+    \item Está centrado en su espacio de configuración alrededor $0$.
+    \item El núcleo está en reposo: $\sum_{j} \mathbf{v}_{i} = 0$.
+    \item Su energía de enlace debe corresponder al valor dado por la fórmula de Bethe-Weizsäcker.
+
+\end{itemize}
+
+Siguiendo la descripción de UrQMD en la referencia principal. Las ecuaciones de los movimientos se describen mediante la parte real de la interacción nucleón-nucleón . La dinámica es simulada por un hamiltoniano clásico, en el archivo de entrada de UrQMD podemos seleccionar las opciones de ecuación de estado (eos) para la propagación:
+
+\begin{itemize}
+    \item eos = 0: Aquí, la propagación se realiza sin ningún potencial:
+    \begin{equation}
+        \label{eq:eos0APend}
+        \mathcal{H} = \sum\limits_{j} E^{kin}_{j} 
+    \end{equation}
+    
+    \item eos = 1: La propagación de partículas podría realizarse considerando algunos potenciales definidos en el archivo propto.f.
+    
+    \begin{align}\label{eq:eos1APend}
+        \mathcal{H} &= \sum\limits_{j} E^{kin}_{j} + \frac{1}{2}\sum\limits_{j}\sum\limits_{k}\left( E^{Sk2}_{jk} + E^{Yukawa}_{jk}+E^{Coulomb}_{jk}+
+       E^{Pauli}_{jk}\right)\nonumber \\ + &\frac{1}{6}\sum\limits_{j}^{N}\sum\limits_{k}^{N}\sum\limits_{l}^{N} E_{jkl}^{Sk3}
+    \end{align}
+    
+    Dado que la intención de este documento es describir cómo incorporar campos electromagnéticos relativistas en la propagación de UrQMD. No se describirán las demás aportaciones energéticas, sin embargo, la información completa se puede encontrar en el artículo original \cite{UrQMD-2}.
+    
+Entonces, para encontrar las ecuaciones de movimiento para cada tiempo y posición, podemos resolver las ecuaciones canónicas de Hamilton.
+\begin{equation}
+    \dot{\mathbf{r}} = \frac{\partial \mathcal{H}  }{\partial \mathbf{p}}
+\qquad     \dot{\mathbf{p}} = -\frac{\partial \mathcal{H}  }{\partial \mathbf{r}}\label{eq:CanHamiltonApe}
+\end{equation}
+La ecuación de movimiento se resuelve para cada paso de tiempo, después de que se completa la subrutina de colisión.
+\end{itemize}
+
+
+\subsection*{Campo eléctrico definido en archivos UrQMD}
+
+El potencial eléctrico definido en UrQMD es el potencial de Coulomb como una interacción de dos cuerpos, que es un potencial clásico. 
+\begin{equation}
+    V^{Coulomb}_{ij} = \frac{Z_{i}Z_{j} e^{2}}{|\mathbf{r_{i} - \mathbf{r}_{j} }|}\qquad E^{Coulomb}_{jk} = \frac{Z_{i}Z_{j} e^{2}}{|\mathbf{r_{j} - \mathbf{r}_{k} }|} 
+\end{equation}
+Como se dice en la documentación de UrQMD, la generalización para energías relativistas no está implementada en el modelo UrQMD. Por lo tanto, se implementa un corte de energía en los archivos originales. Entonces, r para energías por encima de 3.3 GeV en el centro de momento de colisión, la opción eos = 1 (\ref{eq:eos1}) para propagar las partículas se deshabilita automáticamente y eos = 0 (\ref{eq:eos0}) está habilitada.
+
+
+\section{Ecuaciones de Lienard-Wiechert para campos electromagnéticos}
+Las ecuaciones de Lienard-Wiechert pueden describir los campos electromagnéticos generados por una carga puntual o una suma de cargas puntuales que se mueven a velocidades relativistas. En unidades naturales, las ecuaciones de Lienard-Wiechert con la condición de velocidades constantes son:
+
+
+ \begin{align}
+     e\mathbf{B}(\mathbf{r},t)&=\alpha(197{\mbox{ MeV}} )^{2}
+\frac{\mathbf{p}\times \mathbf{R} ( E^{2}-|\mathbf{p}|^{2} ) } { ((R E)^{2}-|\mathbf{R}\times\mathbf{p}|^{2})^{3/2}  }  \nonumber\\
+e\mathbf{E(\mathbf{r},t)}&=\alpha(197{\mbox{ MeV}} )^{2}
+\frac{\mathbf{R} ( E^{2}-|\mathbf{p}|^{2} ) } { ((R E)^{2}-|\mathbf{R}\times\mathbf{p}|^{2})^{3/2}  }\label{eq:CamposNaturalApe}
+\end{align}
+Como estamos trabajando con partículas que se mueven a velocidades relativistas, $ \mathbf{p} $ es el momento relativista, $ \mathbf{R} $ es la distancia desde el centro de la colisión a la partícula, $ E $ es la energía del partícula, $ \alpha $ es la estructura fina constante y $ e $ es la carga unitaria natural.
+Los potenciales electromagnéticos de Lienard-Wiechert son:
+ \begin{align}
+     e\mathbf{A}(\mathbf{r},t)&=\alpha
+\frac{\mathbf{p}(197{\mbox{ MeV}}) } { ((RE)^{2}-|\mathbf{R}\times\mathbf{p}|^{2})^{1/2}  } \nonumber\\
+e\phi(\mathbf{r},t)&=\alpha
+\frac{ E(197{\mbox{ MeV}} ) } { ((RE) ^{2}-|\mathbf{R}\times\mathbf{p}|^{2})^{1/2}  }\label{eq:PotencialNatural2Ape}
+\end{align}
+Como las ecuaciones (\ref{eq:CamposNaturalApe}), las ecuaciones en (\ref{eq:PotencialNatural2Ape}) tienen la constricción de describir partículas con velocidades constantes.
+
+\subsection{Enfoque de propagación de campos electromagnéticos utilizando las ecuaciones de L-W}
+
+
+Para simular el efecto de los campos electromagnéticos en la propagación dinámica de UrQMD, agregamos la fuerza de Lorentz en las ecuaciones canónicas (\ref{eq:CanHamiltonApe})
+
+\begin{equation}
+    \dot{\mathbf{r}} = \frac{\partial \mathcal{H}  }{\partial \mathbf{p}}
+\qquad     \dot{\mathbf{p}} = -\frac{\partial \mathcal{H}  }{\partial \mathbf{r} } + e\mathbf{E}+ \frac{\mathbf{P}}{E}\times \mathbf{B} \label{eq:CanHamiltonRELApe}
+\end{equation}
+Donde el Hamiltoniano es:
+    \begin{align}\label{eq:eos1ModifiedApe}
+        \mathcal{H} = \sum\limits_{j} E^{kin}_{j}
+        \end{align}
+
+Sin embargo, si es necesario, es posible utilizar los otros potenciales de la ecuación (\ref{eq:eos1APend}).
+
+
+
+
+\subsection*{Cambios en los archivos UrQMD para incluir los campos electromagnéticos L-W en los archivos de propagación}
+
+Básicamente, todos los cambios realizados para incluir campos electromagnéticos de Lienard-Wiechert en archivos UrQMD se realizaron en propto.f, sin embargo, para eliminar la restricción en el centro de la energía de impulso mencionada anteriormente, necesitamos cambiar en init.f.
+
+\begin{lstlisting}
+c constraints for skyrme pots:
+      if(eos.ne.0.and.((srtflag.eq.0.and.ebeam.gt.4d0)
+     &             .or.(srtflag.eq.1.and.srtmax.gt.3.3d0)
+     &             .or.(srtflag.eq.2.and.pbeam.gt.4.9))) then
+         write(6,*)'***(W) I switched off the potentials'
+         eos=0
+      end if
+\end{lstlisting}
+En la tercera línea de código, necesitamos cambiar la energía máxima permitida del centro de impulso $srtmax $, que es 3.3 GeV , a al menos más de 11.1 GeV  para cubrir el rango de energía del experimento NICA para la colisión del núcleo. Este código está en el archivo init.f de las líneas 833 a 839.
+
+Entonces se necesita una variable lógica de campo magnético para elegir si se quiere considerar en la propagación de partículas. Necesitamos declararlo en el archivo coms.f, donde están definidas todas las variables comunes y en propto.f para activarlo. En la línea 11 del archivo propto.f:
+\begin{lstlisting}
+      logSky = .false.
+      logYuk = .false.
+      logPau = .false.
+      logCb  = .false.
+      logMf  = .true.
+      logCb_Mf  = .false.
+\end{lstlisting}
+Es necesario agregar las variables lógicas logMf y logCbMf, para campo magnético y ambas; campo eléctrico y magnético. Finalmente, es necesario sumar el campo magnético y eléctrico como la ecuación de fuerza de Lorentz usando las ecuaciones electromagnéticas (\ref{eq:CamposNaturalApe}) en la subrutina derivada en propto.f y en la subrutina Etot el potencial electromagnético de Lienard-Wiechert. (\ref{eq:PotencialNatural2Ape}).
+ 
+ 
+ \section{Comentarios}
+
+Para calcular los campos electromagnéticos para colisiones relativistas de iones pesados, implementamos las ecuaciones de campos de Lienard-Wiechert en el modelo UrQMD.
+\begin{itemize}
+    \item Dado que en UrQMD las partículas se modelan como funciones de onda y estamos modelando los campos electromagnéticos como una partícula puntual, es obvio que estamos mezclando dos modelos.
+    \item Las ecuaciones de Lienard-Wiechert (\ref{eq:CamposNaturalApe}) son para partículas que se mueven con velocidades constantes. Para los protones de los espectadores, la aproximación es precisa, sin embargo, para los participantes no lo es.
+
+\end{itemize}
+
+

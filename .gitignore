@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+build/
+notes/
+*.zip
+# LaTeX build products of the thesis
+Tesis_Maestria_EM_20_06_21/*.aux
+Tesis_Maestria_EM_20_06_21/**/*.aux
+Tesis_Maestria_EM_20_06_21/*.log
+Tesis_Maestria_EM_20_06_21/*.out
+Tesis_Maestria_EM_20_06_21/*.toc
+Tesis_Maestria_EM_20_06_21/*.lof
+Tesis_Maestria_EM_20_06_21/*.lot
+Tesis_Maestria_EM_20_06_21/*.bbl
+Tesis_Maestria_EM_20_06_21/*.blg
+Tesis_Maestria_EM_20_06_21/*.fls
+Tesis_Maestria_EM_20_06_21/*.fdb_latexmk
+Tesis_Maestria_EM_20_06_21/*.run.xml
+Tesis_Maestria_EM_20_06_21/*-blx.bib

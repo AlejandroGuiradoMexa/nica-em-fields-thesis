@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electromagnetic Fields in Heavy-Ion Collisions at NICA Energies</title>
+<meta name="description" content="MSc thesis of Alejandro Guirado (Universidad de Sonora, MexNICA collaboration) presented in English: Liénard–Wiechert fields of Au+Au and Bi+Bi collisions at 4, 9 and 11 GeV from UrQMD, event-plane resolution of the BeBe detector, and the effect of the fields on flow, with an independent re-computation of the fields.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script src="plots.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f7fb; --surface: #ffffff; --surface-2: #eef1f7; --text: #121826; --muted: #5b6577;
+  --border: #dde2ec; --accent: #0f7b6c; --accent-2: #d1495b; --accent-3: #5b4fc4; --accent-4: #e09f3e;
+  --grid: rgba(18,24,38,.08); --shadow: 0 10px 30px rgba(18,24,38,.07);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0f19; --surface: #121826; --surface-2: #1a2233; --text: #e8ecf4; --muted: #9aa5b8;
+  --border: #263046; --accent: #3ccfb4; --accent-2: #ff6b7d; --accent-3: #9d8cff; --accent-4: #ffb703;
+  --grid: rgba(232,236,244,.08); --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; }
+a { color: var(--accent); }
+code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .9em; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.katex { font-size: 1.02em; }
+
+nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--border); }
+nav .wrap { display: flex; align-items: center; gap: 14px; height: 56px; white-space: nowrap; }
+nav .brand { font-weight: 700; letter-spacing: .02em; }
+nav .links { display: flex; gap: 16px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; justify-content: safe flex-end; }
+nav .links::-webkit-scrollbar { display: none; }
+nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+nav a:hover { color: var(--text); }
+#view button, #layout button { padding: 4px 10px; }
+#theme { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+
+.rootfig { display: none; margin: 0; }
+.rootfig a { display: block; }
+.rootfig img { display: block; width: 100%; max-width: 560px; margin: 0 auto; height: auto; background: #fff; border-radius: 10px; border: 1px solid var(--border); padding: 8px; }
+.rootfig figcaption { font-size: 12.5px; color: var(--muted); margin-top: 6px; text-align: center; }
+body.root-mode .rootfig.has { display: block; }
+body.root-mode .plot.has-root, body.root-mode .live-only { display: none; }
+.figlist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.figlist a { font-size: 13px; text-decoration: none; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; color: var(--text); background: var(--surface-2); }
+
+header.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+#wave { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; }
+.hero .wrap { position: relative; padding: 88px 16px 72px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--accent); font-weight: 600; }
+h1 { font-size: clamp(32px, 6vw, 54px); line-height: 1.06; margin: 12px 0 16px; max-width: 760px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 680px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 32px; max-width: 900px; }
+.kpi { background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.kpi b { display: block; font-size: 22px; font-family: "JetBrains Mono", monospace; }
+.kpi span { color: var(--muted); font-size: 13px; }
+
+section { padding: 72px 0 24px; scroll-margin-top: 56px; }
+.sec-head { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.tag { font-family: "JetBrains Mono", monospace; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
+h2 { font-size: clamp(24px, 3.4vw, 34px); margin: 0; }
+.task { margin: 14px 0 22px; padding: 12px 16px; border-left: 3px solid var(--accent-3); background: var(--surface-2); border-radius: 0 10px 10px 0; color: var(--muted); font-size: 15px; }
+.task b { color: var(--text); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card p { margin: 0 0 10px; color: var(--muted); font-size: 14.5px; }
+.plot { width: 100%; height: 360px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0 4px; font-size: 14px; }
+.seg { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.seg button { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.seg button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 0; }
+.stat { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
+.stat b { display: block; font-family: "JetBrains Mono", monospace; font-size: 17px; }
+.stat span { font-size: 12.5px; color: var(--muted); }
+ul.bul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+ul.bul li { margin: 4px 0; }
+ul.bul b { color: var(--text); }
+.evidence { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.evidence a { font-size: 13px; text-decoration: none; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; color: var(--text); background: var(--surface-2); }
+.tblwrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.plot.tall { height: 300px; }
+.plot.big { height: 460px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12.5px; letter-spacing: .02em; }
+td.num { font-family: "JetBrains Mono", monospace; text-align: right; white-space: nowrap; }
+#cmp-table td.num { font-family: inherit; text-align: left; white-space: normal; }
+#cmp-table td:nth-child(1) { width: 34%; } #cmp-table td:nth-child(2) { width: 28%; }
+#cmp-table td { min-width: 100px; }
+td.ref { font-size: 13px; color: var(--muted); }
+.note { font-size: 13px; color: var(--muted); }
+pre { background: var(--surface-2); border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 12.5px; }
+footer { border-top: 1px solid var(--border); margin-top: 72px; padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (max-width: 700px) {
+  nav .wrap { flex-wrap: wrap; height: auto; padding-top: 8px; padding-bottom: 8px; row-gap: 6px; }
+  nav .brand { margin-right: auto; }
+  nav .links { order: 3; flex-basis: 100%; justify-content: flex-start; }
+  section { scroll-margin-top: 124px; }
+  #wave { position: relative; display: block; height: 220px; }
+  .hero .wrap { padding: 4px 16px 48px; }
+  .lead { font-size: 16px; }
+  .plot { height: 320px; }
+}
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+h1 { max-width: 620px; font-size: clamp(30px, 5vw, 46px); }
+.lead { max-width: 620px; }
+.who { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; border-radius: 999px; padding: 1px 9px; margin-right: 8px; vertical-align: 2px; border: 1px solid currentColor; }
+.who.t { color: var(--accent-4); } .who.c { color: var(--accent); }
+a.tfig { display: block; }
+a.tfig img { display: block; width: 100%; height: auto; background: #fff; border-radius: 10px; border: 1px solid var(--border); padding: 8px; }
+a.tfig.narrow img { max-width: 460px; margin: 0 auto; }
+.secctl { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 0 0 18px; padding: 10px 14px; background: var(--surface-2); border-radius: 12px; font-size: 14px; color: var(--muted); }
+.secctl .seg button { background: var(--surface); }
+.secctl .seg button.on { background: var(--accent); }
+.eq { margin: 8px 0 10px; text-align: center; overflow-x: auto; color: var(--text); }
+#cmp-table td:nth-child(1) { width: 30%; } #cmp-table td:nth-child(2) { width: 30%; }
+#res-table td:first-child { white-space: nowrap; }
+/* KaTeX keeps a hidden, absolutely positioned MathML copy of each formula: give the scrolling boxes a containing block so it is clipped with them */
+.eq, .tblwrap, .plot, figcaption, .note, p, li, td, th { position: relative; }
+.katex .katex-mathml { max-width: 1px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <span class="brand">EM fields at NICA</span>
+    <div class="links"><a href="#scope">Scope</a><a href="#A">A · Collisions</a><a href="#B">B · Fields</a><a href="#C">C · Pulse</a><a href="#D">D · Event plane</a><a href="#E">E · Flow</a><a href="#evidence">Evidence</a></div>
+    <span class="seg" id="layout" role="group" aria-label="Page layout"><button class="on" aria-current="page">Web</button><button data-href="paper.html">Paper</button></span>
+    <span class="seg" id="view" role="group" aria-label="Figure style"><button data-v="live" class="on">Interactive</button><button data-v="root">PDF</button></span>
+    <button id="theme" type="button" aria-label="Toggle colour theme">◐</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">MSc thesis · Universidad de Sonora · MexNICA collaboration</div>
+    <h1>How strong are the electromagnetic fields in heavy-ion collisions at NICA, and do they change the flow?</h1>
+    <p class="lead">My <a href="thesis.pdf" target="_blank" rel="noopener">MSc thesis</a> [1], written in Spanish, computes the electromagnetic fields made by the protons of two gold or
+      bismuth nuclei colliding at $\sqrt{s_{NN}}$ = 4, 9 and 11 GeV, the energies of the MPD experiment at NICA. It follows the fields in time with the UrQMD transport model,
+      measures how well the BeBe detector proposed by MexNICA reconstructs the event plane, and adds the Lorentz force to UrQMD to see whether the fields change the directed and elliptic flow.
+      This page presents the thesis in English with its original figures, and adds a re-computation of the fields, written for this page, against which the thesis numbers are compared.
+      <b>PDF</b> in the top bar shows the static figures of that re-computation instead of the interactive ones.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="scope" class="reveal">
+  <div class="sec-head"><span class="tag">0</span><h2>Purpose and scope</h2></div>
+  <div class="task"><b>For the reader.</b> Everything marked <span class="who t">Thesis</span> is a result of the thesis: figures made with ROOT from UrQMD events (and from MpdRoot for the detector),
+    shown unchanged, and numbers taken from its tables. Everything marked <span class="who c">Check</span> was computed for this page in 2026 with a much simpler model: nucleons sampled from a
+    Woods–Saxon density, frozen inside Lorentz-contracted nuclei that move on straight lines, and the same Liénard–Wiechert formula. I did not rerun UrQMD or MpdRoot. The check tests the
+    field calculation of sections B and C. The detector and flow results of sections D and E are shown as they are in the thesis.</div>
+  <div class="grid2">
+    <div class="card">
+      <h3>The thesis and where each part is on this page</h3>
+      <div class="tblwrap"><table>
+        <tr><th>Thesis</th><th>Section</th></tr>
+        <tr><td>Ch. 1–2: heavy-ion collisions, NICA and MPD, the BeBe detector; initialisation, transport and collision criterion of UrQMD</td><td><a href="#A">A</a></td></tr>
+        <tr><td>Ch. 3: Liénard–Wiechert fields written with the energies and momenta that UrQMD gives; Sec. 5.1.1: fields at the first instant</td><td><a href="#B">B</a></td></tr>
+        <tr><td>Sec. 5.1.2–5.1.4: time evolution, by impact parameter and away from the centre</td><td><a href="#C">C</a></td></tr>
+        <tr><td>Ch. 4, App. C and Sec. 5.2.1: event plane and its resolution with BeBe</td><td><a href="#D">D</a></td></tr>
+        <tr><td>Sec. 5.2.2 and App. B: Lorentz force added to UrQMD, directed and elliptic flow</td><td><a href="#E">E</a></td></tr>
+      </table></div>
+      <p class="note" style="margin-top:8px">Figure, table and section numbers are those of the <a href="thesis.pdf" target="_blank" rel="noopener">thesis PDF</a>.</p>
+    </div>
+    <div class="card">
+      <h3>What I did in the thesis</h3>
+      <ul class="bul">
+        <li>Rewrote the Liénard–Wiechert fields of a charge in uniform motion in terms of its energy and momentum, the quantities in the UrQMD output, in units of $m_\pi^2$.</li>
+        <li>Wrote the ROOT/C++ macros that read the UrQMD output into trees and compute the fields event by event, in time, by impact parameter and at any observation point.</li>
+        <li>Generated 100 000 UrQMD events for Au+Au and for Bi+Bi at each energy, at the first instant and in steps of 0.1 fm up to 10 fm.</li>
+        <li>Wrote the event-plane macros for the BeBe detector in MpdRoot during the JINR Summer Student Programme in Dubna (2019), and ran them on <span data-k="S.n_au"></span> Au+Au and <span data-k="S.n_bi"></span> Bi+Bi events.</li>
+        <li>Changed the Fortran code of UrQMD so that the Lorentz force of these fields acts on every charged particle during the propagation.</li>
+      </ul>
+    </div>
+    <div class="card wide">
+      <h3>The thesis against the check and the literature</h3>
+      <div class="tblwrap"><table id="cmp-table"><tr><th>Quantity</th><th>Thesis (UrQMD)</th><th>Check on this page, or reference</th></tr></table></div>
+      <p class="note" style="margin-top:8px">Fields in units of $m_\pi^2$ ($m_\pi^2/e$ = <span data-k="S.tesla"></span> T). Thesis values of the fields are read from its figures by eye, to about 0.005. In the check, $t=0$ is the
+        instant of full overlap and $t_\text{start}$ is the time at which the thesis curves reach their maximum (<span data-k="S.th_tpeak.4"></span>, <span data-k="S.th_tpeak.9"></span> and <span data-k="S.th_tpeak.11"></span> fm).</p>
+    </div>
+    <div class="card">
+      <h3>Built for this page</h3>
+      <ul class="bul">
+        <li>A small Python library: Monte Carlo sampling of the nucleons, the Glauber criterion that separates participants from spectators, and the fields of point charges in uniform motion.</li>
+        <li>Three run scripts that write every number of the check to JSON, and one that reads the tables of the thesis from its LaTeX source.</li>
+        <li><span data-k="S.ntests"></span> unit tests run in CI: the field of one charge against the closed form, its time integral $2\alpha Z/d$ at three energies, the Coulomb limit, the sampled radius, the sign and symmetry of the mean field.</li>
+        <li>The thesis itself, compiled again from its LaTeX source, which is in the repository.</li>
+        <li>The code of this page was written with an AI assistant under my direction. The thesis and its analysis code were written by me in 2019–2020, before such tools existed.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Notes on the thesis text, found while preparing this page</h3>
+      <ul class="bul">
+        <li><b>Time origin:</b> the thesis calls the first UrQMD time step the instant of complete overlap. Its curves reach their maximum <span data-k="S.th_tpeak.4"></span>, <span data-k="S.th_tpeak.9"></span> and <span data-k="S.th_tpeak.11"></span> fm later,
+          close to the <span data-k="S.cross.4"></span>, <span data-k="S.cross.9"></span> and <span data-k="S.cross.11"></span> fm that a contracted gold nucleus needs from first contact to full overlap, and its Fig. 2.4 shows the two nuclei displaced along the beam.
+          The fields of its Figs. 5.1–5.3 are therefore fields before the overlap (section B).</li>
+        <li><b>SI units:</b> the abstract quotes 0.1 $m_\pi^2$ as about $10^{12}$ T. The conversion gives <span data-k="S.tenth_T"></span> T.</li>
+        <li><b>Electric field:</b> in Figs. 5.1–5.3 $\langle|eE_x|\rangle$ follows $\langle|eB_y|\rangle$. In the check, at the origin, it stays at the level of $\langle|eB_x|\rangle$, because the $E_x$ of the two nuclei have opposite signs there while their $B_y$ add. I have not resolved this difference.</li>
+        <li><b>Time integral:</b> Table 5.1 rises with the energy; the check does not (section C). The shorter time window of the thesis accounts for part of the difference.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="A" class="reveal">
+  <div class="sec-head"><span class="tag">A</span><h2>Two nuclei at NICA energies</h2></div>
+  <div class="task"><b>Thesis chapters 1 and 2.</b> NICA at JINR (Dubna) will collide gold and bismuth nuclei at $\sqrt{s_{NN}}$ between about 3 and 11 GeV. At these energies the nuclei are not yet thin discs:
+    the nucleon velocity is $v = \sqrt{1-(2m_p/\sqrt{s_{NN}})^2}$, which is <span data-k="A.energies.0.v" data-f="f3"></span> at 4 GeV and <span data-k="A.energies.2.v" data-f="f3"></span> at 11 GeV.
+    UrQMD places the nucleons of each nucleus at random following a Woods–Saxon density, shifts the two nuclei by half the impact parameter $b$ along $\pm x$, and then propagates and collides the particles.
+    The beam is along $z$ and $xz$ is the reaction plane.</div>
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="who c">Check</span>Velocity against collision energy</h3>
+      <div id="plot-A1" class="plot"></div>
+      <p class="note">Thesis Eq. (1.1) with $m_p$ = 0.938 GeV, as in its Fig. 1.3. The points are the three energies of the thesis.</p>
+    </div>
+    <div class="card">
+      <h3><span class="who c">Check</span>Nuclear density</h3>
+      <div class="controls"><span class="seg" data-s="A2"><button data-c="profile" class="on">Profiles</button><button data-c="sampled">Sampled radii</button></span></div>
+      <div id="plot-A2" class="plot"></div>
+      <p class="note">Two-parameter Woods–Saxon density $\rho(r)=\rho_0/(1+e^{(r-R)/a})$ with the charge-density parameters of [7] for Au and [8] for Bi. “Sampled radii” compares 2000 sampled gold nuclei with $r^2\rho(r)$.</p>
+    </div>
+    <div class="card">
+      <h3><span class="who c">Check</span>One sampled collision</h3>
+      <div class="controls"><span class="seg" data-s="A3"><button data-c="transverse" class="on">Transverse plane</button><button data-c="side">Reaction plane</button></span></div>
+      <div id="plot-A3" class="plot"></div>
+      <p class="note">Au+Au at <span data-k="A.event.sqrt_s"></span> GeV, $b$ = <span data-k="A.event.b"></span> fm. Full circles are protons, open circles neutrons. A nucleon is a participant if it passes within $\sqrt{\sigma_{NN}/\pi}$ of a nucleon of the other nucleus in the transverse plane, with $\sigma_{NN}$ = <span data-k="S.sigma_mb"></span> mb.</p>
+    </div>
+    <div class="card">
+      <h3><span class="who t">Thesis</span>A UrQMD event at its first time step</h3>
+      <a class="tfig narrow" data-t="T_event_b12" data-ext="png" target="_blank" rel="noopener"><img alt="Thesis Fig. 2.4: nucleon positions in a UrQMD event with b = 12 fm at 11 GeV"></a>
+      <p class="note" style="margin-top:8px">Thesis Fig. 2.4: positions of all nucleons in one UrQMD event with $b$ = 12 fm at 11 GeV. The two nuclei are still displaced along $z$.</p>
+    </div>
+    <div class="card wide">
+      <h3>Kinematics</h3>
+      <div class="tblwrap"><table id="kin-table"><tr><th>$\sqrt{s_{NN}}$ (GeV)</th><th>$v/c$</th><th>$\gamma$</th><th>thickness of the Au nucleus, $2R/\gamma$ (fm)</th><th>first contact to full overlap, $R/(\gamma v)$ (fm)</th></tr></table></div>
+      <div class="stats" id="stats-A"></div>
+    </div>
+    <div class="card wide">
+      <h3>Method and what the thesis did</h3>
+      <ul class="bul">
+        <li><b>UrQMD in the thesis:</b> initialisation by Monte Carlo sampling of the Woods–Saxon density; propagation with the free Hamiltonian (<code>eos = 0</code>), because the option with Skyrme, Yukawa, Coulomb and Pauli potentials is disabled above 3.3 GeV;
+          two particles collide when their transverse distance is below $\sqrt{\sigma_\text{tot}/\pi}$ [2].</li>
+        <li><b>Check:</b> the same sampling of positions, with the centre of mass of each nucleus put at its centre. The nucleons then keep their place inside the nucleus, which is contracted by $\gamma$ and moves with $\pm v$ along $z$. There is no Fermi motion, no collision and no particle production.</li>
+        <li><b>MPD and BeBe:</b> the detector simulation of the thesis (section D) uses MpdRoot. BeBe is the forward detector proposed by MexNICA: 162 hexagonal scintillator cells in six rings, covering pseudorapidities from 1.9 to 3.97 [10].</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="B" class="reveal">
+  <div class="sec-head"><span class="tag">B</span><h2>The fields at one instant, event by event</h2></div>
+  <div class="task"><b>Thesis chapter 3 and section 5.1.1.</b> A charge $q$ in uniform motion with velocity $\mathbf v$ makes, at separation $\mathbf R$ from its present position, the fields
+    <div class="eq">$\displaystyle e\mathbf E=\alpha\,\frac{\mathbf R\,(1-v^2)}{\big(R^2-|\mathbf R\times\mathbf v|^2\big)^{3/2}},\qquad e\mathbf B=\mathbf v\times e\mathbf E,\qquad
+      \frac{e\mathbf B}{m_\pi^2}=\alpha\Big(\frac{\hbar c}{m_\pi}\Big)^{2}\frac{\mathbf p\times\mathbf R\,(E^2-p^2)}{\big((RE)^2-|\mathbf R\times\mathbf p|^2\big)^{3/2}}$</div>
+    The last form, thesis Eq. (3.13), uses the energy $E$ and momentum $\mathbf p$ of each particle, which is what UrQMD writes out. The thesis sums it over the protons of both nuclei and evaluates it at the origin for each event.</div>
+  <div class="secctl"><span>Energy</span><span class="seg" data-s="Ben"><button data-c="4">4 GeV</button><button data-c="9" class="on">9 GeV</button><button data-c="11">11 GeV</button></span></div>
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="who t">Thesis</span>Fields against the impact parameter</h3>
+      <a class="tfig" data-t="T_t0_{Ben}GeV" target="_blank" rel="noopener"><img alt="Thesis Figs. 5.1 to 5.3: fields at the first instant against the impact parameter"></a>
+      <p class="note" style="margin-top:8px">Thesis Figs. 5.1–5.3: Au+Au, first UrQMD time step, fields at the origin averaged over events. $\langle -eB_y\rangle$ grows with $b$ up to about 10 fm. For the other components only the mean magnitude is plotted.</p>
+    </div>
+    <div class="card">
+      <h3><span class="who c">Check</span>The same quantities</h3>
+      <div class="controls"><span class="seg" data-s="Bwhen"><button data-c="overlap" class="on">Full overlap</button><button data-c="start">Where the thesis curves start</button></span></div>
+      <div id="plot-B1" class="plot"></div>
+      <p class="note"><span data-k="S.events_b"></span> sampled collisions per value of $b$. “Where the thesis curves start” evaluates the check at $t=-t_\text{start}$ and adds the thesis values of $\langle -eB_y\rangle$ read from its figure.</p>
+    </div>
+    <div class="card">
+      <h3><span class="who t">Thesis</span>Distribution over events</h3>
+      <a class="tfig" data-t="T_prob" target="_blank" rel="noopener"><img alt="Thesis Fig. 5.5: probability distributions of Bx and By"></a>
+      <p class="note" style="margin-top:8px">Thesis Fig. 5.5: probability density of $eB_x$ and $eB_y$ at the origin for 10 000 Au+Au events at 9 GeV with $b$ = 0 and $b$ = 10 fm. For $b$ = 10 fm the distribution of $B_y$ is centred away from zero.</p>
+    </div>
+    <div class="card">
+      <h3><span class="who c">Check</span>Distribution over events</h3>
+      <div id="plot-B2" class="plot"></div>
+      <p class="note"><span data-k="S.events_dist"></span> sampled collisions per $b$ at 9 GeV, at full overlap. For $b$ = 10 fm the most probable $-eB_y$ is <span data-k="S.mode10"></span> and its mean <span data-k="S.mean10"></span>; for $b$ = 0 both components are centred at zero. The thesis distributions are narrower and peak at a smaller field because they are taken at its first time step.</p>
+    </div>
+    <div class="card wide">
+      <h3>Method and result</h3>
+      <ul class="bul">
+        <li><b>Thesis result:</b> the field perpendicular to the reaction plane, $B_y$, is the only component with a non-zero mean. It vanishes for central collisions by symmetry and reaches <span data-k="S.th_b10.4"></span>, <span data-k="S.th_b10.9"></span> and <span data-k="S.th_b10.11"></span> $m_\pi^2$ at $b$ = 10 fm for 4, 9 and 11 GeV at the first time step. The other components shown, $B_x$ and $E_y$, fluctuate around zero from event to event with a mean magnitude below 0.02 $m_\pi^2$.</li>
+        <li><b>Check at the same instant:</b> <span data-k="S.start_b10.4"></span>, <span data-k="S.start_b10.9"></span> and <span data-k="S.start_b10.11"></span> $m_\pi^2$ at $b$ = 10 fm, with the same dependence on $b$. At full overlap the check gives <span data-k="S.overlap_b10.4"></span>, <span data-k="S.overlap_b10.9"></span> and <span data-k="S.overlap_b10.11"></span>.</li>
+        <li><b>Test of the check at high energy:</b> for Au+Au at 200 GeV and $b$ = 10 fm it gives <span data-k="S.ref200"></span> $m_\pi^2$ (<span data-k="S.ref200_n"></span> collisions). The transport calculation of [4] quotes a maximum $eB_y/m_\pi^2$ of order 5 for the same system.</li>
+        <li><b>Point charges:</b> the field of a point charge diverges at its position. In the check, charges closer than <span data-k="S.r_cut"></span> fm to the observation point in their own rest frame are left out; the thesis applies no cut.</li>
+      </ul>
+      <div class="stats" id="stats-B"></div>
+    </div>
+  </div>
+</section>
+
+<section id="C" class="reveal">
+  <div class="sec-head"><span class="tag">C</span><h2>The pulse: how the field evolves in time</h2></div>
+  <div class="task"><b>Thesis sections 5.1.2 to 5.1.4.</b> The thesis evaluates the same sum at every UrQMD time step, 0.1 fm apart up to 10 fm, for 100 000 minimum-bias events of Au+Au and of Bi+Bi at each energy.
+    The question is how large the field becomes and for how long it lasts: at RHIC and LHC energies it is far stronger and lasts a fraction of a fm [3–5], while at NICA energies the nuclei are slower and thicker.</div>
+  <div class="secctl"><span>Energy</span><span class="seg" data-s="en"><button data-c="4">4 GeV</button><button data-c="9" class="on">9 GeV</button><button data-c="11">11 GeV</button></span>
+    <span class="live-only">Check: system</span><span class="seg live-only" data-s="sys"><button data-c="Au" class="on">Au+Au</button><button data-c="Bi">Bi+Bi</button></span>
+    <span class="live-only">charges</span><span class="seg live-only" data-s="variant"><button data-c="all" class="on">All protons</button><button data-c="spectators">Spectators only</button></span></div>
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="who t">Thesis</span>Components of the field</h3>
+      <a class="tfig" data-t="T_pulse_{en}GeV" target="_blank" rel="noopener"><img alt="Thesis Figs. 5.6 to 5.8: time evolution of the magnetic field components"></a>
+      <p class="note" style="margin-top:8px">Thesis Figs. 5.6–5.8: Bi+Bi (left) and Au+Au (right), minimum bias, field at the origin. $B_x$ and $B_z$ average to zero. Time is counted from the first UrQMD time step.</p>
+    </div>
+    <div class="card">
+      <h3><span class="who c">Check</span>Components of the field</h3>
+      <div id="plot-C1" class="plot"></div>
+      <p class="note"><span data-k="S.events_mb"></span> collisions with $dN/db\propto b$ up to <span data-k="S.b_max"></span> fm. Time is counted from full overlap, so the curve of the thesis corresponds to this one shifted by $t_\text{start}$.</p>
+    </div>
+    <div class="card">
+      <h3><span class="who t">Thesis</span>By impact parameter</h3>
+      <a class="tfig" data-t="T_centrality_{en}GeV" target="_blank" rel="noopener"><img alt="Thesis Figs. 5.9 to 5.11: time evolution in ranges of impact parameter"></a>
+      <p class="note" style="margin-top:8px">Thesis Figs. 5.9–5.11: $-eB_y$ for $b$ in 0–5, 7–10 and 12–16 fm. Peripheral collisions give the largest field.</p>
+    </div>
+    <div class="card">
+      <h3><span class="who c">Check</span>By impact parameter</h3>
+      <div id="plot-C2" class="plot"></div>
+      <p class="note">The same three ranges of $b$, selected from the minimum-bias sample.</p>
+    </div>
+    <div class="card">
+      <h3><span class="who t">Thesis</span>Away from the centre</h3>
+      <a class="tfig" data-t="T_offcentre_{en}GeV" target="_blank" rel="noopener"><img alt="Thesis Figs. 5.12 to 5.14: time evolution at observation points away from the origin"></a>
+      <p class="note" style="margin-top:8px">Thesis Figs. 5.12–5.14: Au+Au, 1000 minimum-bias events, observation point moved along $x$ (left) and along $y$ (right). The field is largest at the origin.</p>
+    </div>
+    <div class="card">
+      <h3><span class="who c">Check</span>Away from the centre</h3>
+      <div class="controls"><span class="seg" data-s="axis"><button data-c="x" class="on">Along x</button><button data-c="y">Along y</button></span></div>
+      <div id="plot-C3" class="plot"></div>
+      <p class="note">Au+Au, <span data-k="S.events_off"></span> minimum-bias collisions per energy.</p>
+    </div>
+    <div class="card wide">
+      <h3>Peak values</h3>
+      <div class="tblwrap"><table id="peak-table"><tr><th>$\sqrt{s_{NN}}$ (GeV)</th><th>thesis, min. bias</th><th>check, all protons</th><th>check, spectators</th><th>thesis, $b$ 0–5</th><th>check, $b$ 0–5</th><th>thesis, $b$ 12–16</th><th>check, $b$ 12–16</th><th>thesis: time of the maximum (fm)</th><th>$R/(\gamma v)$ (fm)</th><th>check: FWHM (fm)</th></tr></table></div>
+      <p class="note" style="margin-top:8px">Largest $\langle -eB_y\rangle$ in units of $m_\pi^2$, Au+Au. Thesis values read from its figures. The columns for ranges of $b$ use all protons in the check.</p>
+    </div>
+    <div class="card">
+      <h3>Time integral of the pulse</h3>
+      <div id="plot-C4" class="plot"></div>
+      <div class="tblwrap"><table id="int-table"><tr><th>$\sqrt{s_{NN}}$ (GeV)</th><th>thesis, Table 5.1</th><th>check, all protons</th><th>check, spectators</th><th>check, thesis window</th></tr></table></div>
+      <p class="note" style="margin-top:8px">$\int\langle -eB_y\rangle\,dt/m_\pi^2$ in fm, minimum-bias Au+Au. “Thesis window”: the check with all protons, integrated from $-t_\text{start}$ to $10\ \text{fm}-t_\text{start}$, the interval the thesis curves cover.</p>
+    </div>
+    <div class="card">
+      <h3>Method and result</h3>
+      <ul class="bul">
+        <li><b>Thesis result:</b> the mean field at the origin reaches <span data-k="S.th_peak.4"></span>, <span data-k="S.th_peak.9"></span> and <span data-k="S.th_peak.11"></span> $m_\pi^2$ at 4, 9 and 11 GeV (<span data-k="S.th_peak_T.4"></span> to <span data-k="S.th_peak_T.11"></span> T), points along $-y$, and is practically the same for Au+Au and Bi+Bi. It grows with the energy while the pulse becomes shorter.</li>
+        <li><b>Check:</b> <span data-k="S.ck_peak.4"></span>, <span data-k="S.ck_peak.9"></span> and <span data-k="S.ck_peak.11"></span> with all protons on straight lines, and <span data-k="S.ck_peak_spec.4"></span>, <span data-k="S.ck_peak_spec.9"></span> and <span data-k="S.ck_peak_spec.11"></span> with the spectator protons alone. The thesis values lie between the two; their ratio to the all-proton check is <span data-k="S.ratio_all"></span>.</li>
+        <li><b>Duration:</b> the full width at half maximum in the check falls from <span data-k="S.fwhm.4"></span> fm at 4 GeV to <span data-k="S.fwhm.11"></span> fm at 11 GeV. For comparison, [4] quotes about 0.2 fm at 200 GeV.</li>
+        <li><b>Integral:</b> for one charge in uniform motion $\int B_y\,dt = 2\alpha Z/d$ at transverse distance $d$, whatever the energy (a unit test checks it). The check gives <span data-k="S.int_all"></span> fm from 4 to 200 GeV. Table 5.1 of the thesis rises from <span data-k="T.integral.C_E.0"></span> to <span data-k="T.integral.C_E.4"></span>; I have not reproduced that rise.</li>
+        <li><b>Bi+Bi:</b> the peak of Bi+Bi is <span data-k="S.bi_au"></span> of that of Au+Au in the check.</li>
+      </ul>
+      <div class="stats" id="stats-C"></div>
+    </div>
+  </div>
+</section>
+
+<section id="D" class="reveal">
+  <div class="sec-head"><span class="tag">D</span><h2>Finding the reaction plane with BeBe</h2></div>
+  <div class="task"><b>Thesis chapter 4 and section 5.2.1.</b> The field points perpendicular to the reaction plane, so any measurement of its effects needs that plane. An experiment estimates it, event by event, from the azimuthal distribution of the particles [9]:
+    <div class="eq">$\displaystyle \Psi_n=\frac1n\arctan\frac{\sum_i w_i\sin n\phi_i}{\sum_i w_i\cos n\phi_i},\qquad \mathcal R_n=\big\langle\cos n(\Psi_n-\Psi_{RP})\big\rangle$</div>
+    The resolution $\mathcal R_n$ compares the estimate with the true reaction plane, which is known in a simulation ($\Psi_{RP}=0$ in UrQMD). I computed $\mathcal R_1$ for the BeBe detector with UrQMD events passed through the MPD detector simulation. The macros were written during the JINR Summer Student Programme (2019).</div>
+  <div class="secctl"><span>System</span><span class="seg" data-s="Dsys"><button data-c="AuAu" class="on">Au+Au, 11 GeV</button><button data-c="BiBi">Bi+Bi, 9 GeV</button></span>
+    <span>BeBe rings</span><span class="seg" data-s="Drings"><button data-c="1-6" class="on">All (1–6)</button><button data-c="1-2">Inner (1–2)</button></span></div>
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="who t">Thesis</span>Resolution against centrality</h3>
+      <a class="tfig narrow" data-t="T_resolution_{Dsys}_{Drings}" target="_blank" rel="noopener"><img alt="Thesis Figs. 5.15 to 5.18: event-plane resolution of BeBe"></a>
+      <p class="note" style="margin-top:8px">Thesis Figs. 5.15–5.18: first-harmonic event-plane resolution with three choices of the weight $w$.</p>
+    </div>
+    <div class="card">
+      <h3><span class="who t">Thesis</span>The same data from its tables</h3>
+      <div id="plot-D1" class="plot"></div>
+      <p class="note">Tables 5.2 and 5.3 of the thesis, read by a script from its LaTeX source. The lines only join the points.</p>
+    </div>
+    <div class="card wide">
+      <h3><span class="who t">Thesis</span>Event-plane resolution (%) by centrality (%)</h3>
+      <div class="tblwrap"><table id="res-table"><tr><th>rings, system, weight</th><th>5</th><th>20</th><th>30</th><th>40</th><th>50</th><th>60</th><th>70</th><th>80</th><th>90</th></tr></table></div>
+      <p class="note" style="margin-top:8px"><span data-k="S.n_au"></span> Au+Au collisions at 11 GeV and <span data-k="S.n_bi"></span> Bi+Bi collisions at 9 GeV, generated with UrQMD and transported through the MPD detectors with MpdRoot.</p>
+    </div>
+    <div class="card wide">
+      <h3>Method and result</h3>
+      <ul class="bul">
+        <li><b>Weights:</b> the transverse momentum of each particle reaching the detector, with $\phi$ from its momentum; or, cell by cell, the energy deposited or the number of hits, with $\phi$ the azimuth of the cell centre. Only the last two can be measured with BeBe.</li>
+        <li><b>Result:</b> the resolution is highest at 20–40 % centrality. With $w=p_T$ it reaches <span data-k="S.res_best_pt_au"></span> % (Au+Au) and <span data-k="S.res_best_pt"></span> % (Bi+Bi) using all rings. With the measurable weights, hits per cell does better than deposited energy, and the two inner rings do better than all six: <span data-k="S.res_best_mult12"></span> % against <span data-k="S.res_best_mult16"></span> % for Au+Au with hits per cell.</li>
+        <li><b>Status:</b> the thesis calls these results preliminary: all particles reaching BeBe are used, without the selection that would maximise the resolution.</li>
+      </ul>
+      <div class="stats" id="stats-D"></div>
+    </div>
+  </div>
+</section>
+
+<section id="E" class="reveal">
+  <div class="sec-head"><span class="tag">E</span><h2>Do the fields change the flow?</h2></div>
+  <div class="task"><b>Thesis section 5.2.2 and appendix B.</b> The flow coefficients are the Fourier coefficients of the azimuthal distribution with respect to the reaction plane, $v_n=\langle\cos n(\phi-\Psi_{RP})\rangle$:
+    $v_1=\langle p_x/p_T\rangle$ is the directed flow and $v_2=\langle (p_x^2-p_y^2)/p_T^2\rangle$ the elliptic flow. To see whether the fields of sections B and C change them, I added the Lorentz force to the equations of motion of UrQMD,
+    <div class="eq">$\displaystyle \dot{\mathbf r}=\frac{\partial\mathcal H}{\partial\mathbf p},\qquad \dot{\mathbf p}=-\frac{\partial\mathcal H}{\partial\mathbf r}+e\mathbf E+\frac{\mathbf p}{E}\times e\mathbf B$</div>
+    with $\mathbf E$ and $\mathbf B$ the Liénard–Wiechert fields of all the other charges at each time step.</div>
+  <div class="grid2">
+    <div class="card wide">
+      <h3><span class="who t">Thesis</span>Directed and elliptic flow with and without the fields</h3>
+      <a class="tfig" data-t="T_flow" target="_blank" rel="noopener"><img alt="Thesis Fig. 5.19: v1 against rapidity and v2 against transverse momentum, with and without the fields"></a>
+      <p class="note" style="margin-top:8px">Thesis Fig. 5.19: Au+Au at 11 GeV, $b$ = 7 fm, at $t$ = 100 fm. $v_1$ against rapidity (top) and $v_2$ against $p_T$ (bottom) for protons (left) and charged pions (right). Black: without the fields. Red: with them.</p>
+    </div>
+    <div class="card">
+      <h3>Changes made to UrQMD</h3>
+      <ul class="bul">
+        <li>The Lorentz force is added in the subroutine that integrates Hamilton's equations, with a switch for the magnetic field alone or both fields.</li>
+        <li>The fields are computed charge by charge with the formula of section B; the Coulomb potential of UrQMD, which is not relativistic, and the Skyrme potential are switched off.</li>
+        <li>The limit in the initialisation that turns off the propagation with forces above $\sqrt{s}$ = 3.3 GeV is raised to cover the NICA range.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Result and limits</h3>
+      <ul class="bul">
+        <li><b>Result:</b> the points with and without the fields coincide within their statistical errors for protons and for charged pions: in this model the fields do not change $v_1$ or $v_2$ at NICA energies. The thesis notes that this agrees with a published study at lower energies [11].</li>
+        <li><b>Limits stated in the thesis:</b> the charges are treated as points while UrQMD describes nucleons as Gaussian wave packets, and the formula assumes uniform motion, which holds for spectators and not for participants.</li>
+        <li><b>Not checked here:</b> this result needs the modified UrQMD, which I did not rerun for this page.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="evidence" class="reveal">
+  <div class="sec-head"><span class="tag">✓</span><h2>Evidence, simplifications and references</h2></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Simplifications of the check</h3>
+      <ul class="bul">
+        <li>Frozen nucleons on straight lines: no Fermi motion, no collisions, no stopping, no produced particles. “All protons” and “spectators only” bracket what a transport model does with the participants.</li>
+        <li>Only protons of the two nuclei are charges; UrQMD also has the charged particles made in the collision.</li>
+        <li>Woods–Saxon parameters from electron scattering [7, 8], not the initialisation routine of UrQMD.</li>
+        <li>Participants are tagged with a fixed $\sigma_{NN}$ = <span data-k="S.sigma_mb"></span> mb at all energies.</li>
+        <li>Thesis values of the fields are read from its figures by eye; only its tables are exact.</li>
+        <li>The detector and flow results (sections D and E) are not recomputed.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Reproduce</h3>
+<pre>python -m venv .venv && .venv/bin/pip install -e . pytest
+cd scripts
+../.venv/bin/python run_moduleA.py     # kinematics, nuclei
+../.venv/bin/python run_moduleB.py     # fields against b
+../.venv/bin/python run_moduleC.py     # time evolution (3 min)
+../.venv/bin/python thesis_data.py     # tables of the thesis
+../.venv/bin/python thesis_figures.py  # its figures (gs, pdfcrop)
+../.venv/bin/python plots.py && ../.venv/bin/python build_site.py
+../.venv/bin/pytest ../tests</pre>
+      <div class="evidence"><a href="thesis.pdf" target="_blank" rel="noopener">Thesis (PDF, Spanish)</a><a href="REPO" target="_blank" rel="noopener">Repository</a><a href="REPO/tree/main/Tesis_Maestria_EM_20_06_21" target="_blank" rel="noopener">LaTeX source of the thesis</a><a href="REPO/tree/main/src/nicafields" target="_blank" rel="noopener">src/nicafields</a><a href="REPO/tree/main/tests" target="_blank" rel="noopener">tests</a><a href="https://github.com/AlejandroGuiradoMexa/Magnetic-Fields-RHIC" target="_blank" rel="noopener">Thesis code: field macros</a><a href="https://github.com/AlejandroGuiradoMexa/FlowsAnalysisNICA" target="_blank" rel="noopener">Thesis code: event-plane macros</a></div>
+      <h3 style="margin-top:16px">Figures (PDF)</h3>
+      <p class="note">T_: original figures of the thesis. X_: figures of the check.</p>
+      <div class="figlist" id="figlist"></div>
+    </div>
+    <div class="card wide">
+      <h3>References</h3>
+      <ol class="note" style="padding-left:20px;margin:0">
+        <li>A. Guirado García, <i>Estudio de generación y efectos de campos electromagnéticos a energías del experimento NICA</i> (Study of the generation and effects of electromagnetic fields at energies of the NICA experiment), MSc thesis, Universidad de Sonora; advisor M. E. Tejeda-Yeomans. <a href="thesis.pdf">PDF</a>.</li>
+        <li>S. A. Bass et al., “Microscopic models for ultrarelativistic heavy ion collisions”, Prog. Part. Nucl. Phys. 41, 255 (1998), <a href="https://arxiv.org/abs/nucl-th/9803035">arXiv:nucl-th/9803035</a>; M. Bleicher et al., “Relativistic hadron-hadron collisions in the ultra-relativistic quantum molecular dynamics model”, J. Phys. G 25, 1859 (1999), <a href="https://arxiv.org/abs/hep-ph/9909407">arXiv:hep-ph/9909407</a>.</li>
+        <li>V. Skokov, A. Illarionov, V. Toneev, “Estimate of the magnetic field strength in heavy-ion collisions”, Int. J. Mod. Phys. A 24, 5925 (2009), <a href="https://arxiv.org/abs/0907.1396">arXiv:0907.1396</a>.</li>
+        <li>V. Voronyuk, V. D. Toneev, W. Cassing, E. L. Bratkovskaya, V. P. Konchakovski, S. A. Voloshin, “Electromagnetic field evolution in relativistic heavy-ion collisions”, Phys. Rev. C 83, 054911 (2011), <a href="https://arxiv.org/abs/1103.4239">arXiv:1103.4239</a>. The values quoted are from its abstract.</li>
+        <li>W.-T. Deng, X.-G. Huang, “Event-by-event generation of electromagnetic fields in heavy-ion collisions”, Phys. Rev. C 85, 044907 (2012), <a href="https://arxiv.org/abs/1201.5108">arXiv:1201.5108</a>.</li>
+        <li>A. Bzdak, V. Skokov, “Event-by-event fluctuations of magnetic and electric fields in heavy ion collisions”, Phys. Lett. B 710, 171 (2012), <a href="https://arxiv.org/abs/1111.1949">arXiv:1111.1949</a>.</li>
+        <li>C. Loizides, J. Nagle, P. Steinberg, “Improved version of the PHOBOS Glauber Monte Carlo”, SoftwareX 1–2, 13 (2015), <a href="https://arxiv.org/abs/1408.2549">arXiv:1408.2549</a>, Table I.</li>
+        <li>H. De Vries, C. W. De Jager, C. De Vries, “Nuclear charge-density-distribution parameters from elastic electron scattering”, At. Data Nucl. Data Tables 36, 495 (1987).</li>
+        <li>A. M. Poskanzer, S. A. Voloshin, “Methods for analyzing anisotropic flow in relativistic nuclear collisions”, Phys. Rev. C 58, 1671 (1998), <a href="https://arxiv.org/abs/nucl-ex/9805001">arXiv:nucl-ex/9805001</a>.</li>
+        <li>M. Alvarado et al. (MexNICA), “A beam-beam monitoring detector for the MPD experiment at NICA”, Nucl. Instrum. Methods Phys. Res. A, <a href="https://doi.org/10.1016/j.nima.2019.163150">doi:10.1016/j.nima.2019.163150</a>.</li>
+        <li>Y. Sun, Y. Wang, Q. Li, F. Wang, “Effect of internal magnetic field on collective flow in heavy ion collisions at intermediate energies”, Phys. Rev. C 99, 064607 (2019).</li>
+        <li>MexNICA Collaboration, “The conceptual design of the miniBeBe detector proposed for NICA-MPD”, JINST 16, P02002 (2021), <a href="https://doi.org/10.1088/1748-0221/16/02/P02002">doi:10.1088/1748-0221/16/02/P02002</a>: the collaboration paper from the same period of which I am a co-author.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Prepared by Alejandro Guirado. The thesis results were obtained for my MSc in Physics at Universidad de Sonora, within the physics and simulation working group of the MexNICA collaboration.
+  The check is an educational calculation with simplified tools. Nothing on this page is an official result of the MPD or MexNICA collaborations, and the page is not affiliated with them or with JINR.</div></footer>
+
+<script>
+const REPO = "https://github.com/AlejandroGuiradoMexa/nica-em-fields-thesis";
+document.querySelectorAll('a[href^="REPO"]').forEach(a => a.href = a.getAttribute("href").replace("REPO", REPO));
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+document.getElementById("theme").onclick = () => {
+  const dark = getComputedStyle(root).getPropertyValue("--bg").trim() === "#0b0f19";
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  if (window.redraw) window.redraw();
+};
+const css = v => getComputedStyle(root).getPropertyValue(v).trim();
+function layout(extra = {}) {
+  const base = {
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+    font: { family: "Inter, sans-serif", color: css("--text"), size: 12 },
+    margin: { l: 60, r: 14, t: 10, b: 46 },
+    legend: { orientation: "h", y: 1.14, x: 0, font: { size: 11 } },
+  };
+  const ax = a => Object.assign({ gridcolor: css("--grid"), zerolinecolor: css("--grid"), linecolor: css("--border") }, a && a.type === "log" ? { dtick: 1 } : {}, a || {});
+  const out = Object.assign(base, extra, { xaxis: ax(extra.xaxis), yaxis: ax(extra.yaxis), legend: Object.assign(base.legend, extra.legend || {}) });
+  return out;
+}
+const S = { style: "web", layout, cfg: { displayModeBar: false, responsive: true }, get col() {
+  return { data: css("--text"), c1: css("--accent"), c2: css("--accent-2"), c3: css("--accent-3"), c4: css("--accent-4"), muted: css("--muted") }; } };
+document.querySelectorAll("#layout button[data-href]").forEach(b => b.onclick = () => { location.href = b.dataset.href + location.search + location.hash; });
+</script>
+<script src="page.js"></script>
+</body>
+</html>

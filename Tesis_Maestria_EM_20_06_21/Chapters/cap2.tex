@@ -1,0 +1,191 @@
+\chapter{Simulación de colisiones en MPD-NICA con UrQMD}
+\label{sec:cap2}
+
+Para simular los fenómenos que ocurren en los experimentos de Física de Iones Pesados, se suelen desarrollar códigos autocontenidos en algun lenguaje de programación como lo son: Fortran, C++, entre otros. Esto es debido a la velocidad de ejecución, optimización de recursos y que son lenguajes compilados. A estos códigos se les llama generadores de eventos, esto es porque experimentalmente se considera un evento cada vez que colisionan dos partículas (núcleos, hadrones, electrones, etc) contenidas en el haz viajando en direcciones opuestas.
+En este trabajo, se utilizó el generador de eventos llamado ``Dinámica Cuántica Molécular ultra-Relativista''  (UrQMD, por sus siglas en inglés) \cite{WEB:urqmd,UrQMD-1}. UrQMD es ampliamente utilizado como generador de eventos en colisiones de iones pesados debido a que es rápido, fácil de utilizar, hay bastante documentación disponible, es cómodo personalizarlo para diferentes tareas y está escrito en Fortran. 
+
+Las simulaciones computaciones en Física de Iones Pesados son  demandantes y complejas debido a los procesos estocásticos relacionados con los decaimientos e interacciones de las partículas. Actualmente existen distintas herramientas para simular las condiciones experimentales, uno de los principales métodos que se utilizan para inicializar los parámetros de la simulación es el Monte Carlo de Glauber (MCG) \cite{MonteCarloGlauber-Modern}. El MCG nos permite determinar el área de tráslape, entre otras características en la colisión de dos núcleos con un parámetro de impacto dado $b$. Como se muestra en la Fig \ref{sec:parametrodeimpacto}, el parámetro de impacto es la separación entre los centros de los núcleos.
+
+  
+   \begin{figure}[H]
+  \begin{center}
+ \begin{tikzpicture}
+\draw (-1,0) circle [radius=1.5];
+\draw (1,0) circle [radius=1.5];
+\draw (-1,-2) -- (1,-2);
+\draw (-1,-1.75) -- (-1,-2.25);
+\draw (1,-1.75) -- (1,-2.25);
+\draw (0,-2.25) node {b};
+\draw (0,-0.20) node {O};
+\draw[vecteur] (0,0) -- (3,0);
+\draw (0.3,2) node {y};
+\draw (3.2,0) node {x};
+\draw (3.2,2) node {z=0};
+\draw[vecteur] (0,0) -- (0,2);
+ \end{tikzpicture}
+    \end{center}
+    \caption{La separación entre los centros de los núcleos se le llama parámetro de impacto ($b$). En los generadores de eventos se suele agregar el parámetro de impacto en dirección $x$. }
+    \label{sec:parametrodeimpacto}
+    \end{figure}
+    Debido a la necesidad de relacionar los parámetros geométricos en las colisiones con cantidades que sí pueden ser determinadas experimentalmente; Glauber logró resolver el problema de dispersión de partículas compuestas. El trabajo de Glauber consistió en proveer una base sólida y consistente de la teoría cuántica de colisiones de objetos compuestos logrando obtener una buena descripción de los datos obtenidos al colisionar protones con Deuterio y átomos más pesados \cite{WEB:proyectomcglauber,Miller:2007ri}.
+    
+    
+    \section{Etapas de la simulación de colisiones de iones en UrQMD}
+    Simplificando en gran medida lo que es un generador de eventos y enfocandonos especifícamente en UrQMD, la evolución de la colisión a simular se puede describir en 3 etapas \cite{UrQMD-2}:
+    
+    \begin{itemize}
+        \item \textbf{Iniciación}: Los nucleones se distribuyen estocasticamente dentro del núcleo siguiendo la distribución de Woods-Saxon \cite{MCG-woods-saxon}.
+        \item \textbf{Transporte}: Se utilizan las ecuaciones de movimiento pre-seleccionadas para modelar la dinámica de los nucleones.
+        \item \textbf{Colisión}: Para cada partícula se utiliza un critero de selección, si se cumple la partícula se considera que colisionó.
+    \end{itemize}
+    
+    
+    Aunque existen otros procesos involucrados en UrQMD, en este trabajo se estudiaron las 3 etapas mencionadas anteriormente: Iniciación, transporte y colisión.
+ \subsection{Iniciación en UrQMD: Monte Carlo de Glauber}
+ 
+El Monte Carlo de Glauber está definido en el archivo $init.f$. Al seleccionar los nucleos correspondientes a colisionar en el archivo de entrada de UrQMD, automáticamente se cargan las distribuciones de densidad radial, con los respectivos parámetros. En este trabajo solo se utilizaron núcleos de oro y bismuto, por lo que la distribución radial utilizada fue la distribución de Woods-Saxon de dos parámetros \cite{MonteCarloGlauber-Modern}. 
+
+El proceso de posicionar a los nucleones dentro del núcleo se realiza en 3 etapas. Primero se distribuyen los nucleones radialmente utilizando la distribución de Woods-Saxon de dos parámetros para núcleos de oro y bismuto.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.75]{figures/Woods-Saxon.pdf}
+    \caption{Distribución de Woods-Saxon de dos parámetros para modelar los núcleos de oro y bismuto.}
+    \label{fig:Woods-Saxon}
+\end{figure}
+
+En la Fig \ref{fig:Woods-Saxon} se muestra la distribución de Woods-Saxon donde $\rho_0$ es la densidad base del núcleo que se puede calcular cuando el radio es núlo, el parámetro $a$ está relacionado con el grosor de la pared del núcleo y $R$ es el radio del núcleo. Se puede apreciar que los nucleones se pueden distribuir, incluso por fuera del núcleo. En ambos casos el radio es menor a $6$ fm y se observa que se pueden posicionar nucleones hasta aproximadamente $8$ fm. Posteriormente se utiliza el cambio de coordenadas de esféricas a cartesianas para obtener la posición de los nucleones en el espacio cartesiano. 
+
+\begin{align}\label{eq:cambioCoord}
+x&=r\cos(\phi)\sen(  \theta  )\nonumber\\
+y&=r\sen( \phi )\sen( \theta  )\nonumber\\
+z&=r\cos(\theta)
+\end{align}
+
+
+Donde $\phi$ es el ángulo azimutal en el plano $xy$ y $\theta$ el ángulo polar. Estos ángulos se distribuyen al azar, utilizando cualquier función generadora de números aleatorios. 
+
+
+\begin{align}
+  \theta&=\cos^{-1}( 2\mathrm{ranf}(0) )-1)\label{as}\\
+\phi&=2\pi (\mathrm{ranf}(0))\label{as1}
+\end{align}
+
+La función $ranf$ se utiliza para crear numeros aleatorios desde $0$ hasta $1$. El ángulo azimutal es ditribuido uniformemente en todo el el plano $xy$, mientras que el ángulo polar es acotado para evitar aglomeración en los polos.
+Entre muchas otras funciones que realiza el código de UrQMD mientras inicializa los núcleos, se carga el parámetro de impacto y se desplazan los núcleos una distancia $b/2$ en la dirección $x$. En UrQMD el parámetro de impacto siempre se añade en dirección $x$.
+
+
+%%% PLOT DE nucleones en nucleo urqmd 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{figures/b3.png}
+    \caption{Localización espacial de todas los nucleones en un evento de UrQMD con $b=0$ fm con una energía de colisión en el centro de masa de 11 GeV. }
+    \label{fig:loc_b0}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{figures/b12.png}
+    \caption{Localización espacial de todas los nucleones en un evento de UrQMD con $b=12$ fm con una energía de colisión en el centro de masa de 11 GeV.}
+    \label{fig:loc_b12}
+\end{figure}
+
+
+
+
+En las Figuras \ref{fig:loc_b0} y \ref{fig:loc_b12} se muestra la localización espacial de los nucleones en el momento inicial de la colisión. En UrQMD el tiempo inicial de colisión se considera cuando los núcleos están completamente traslapados, considerando el parámetro de impacto para el evento correspondiente \cite{WEB:urqmd-guide}.
+
+También se utilizan algunas constricciones en la posición de cada nucleón dentro de los núcleos:
+
+\begin{itemize}
+    \item Los núcleos están centrados en su propio espacio de configuración alrededor de $0$.
+    \item El núcleo está en reposo: $\sum_{j} \mathbf{v}_{i} = 0$. Esto indica, que la suma de las velocidades de cadá nucleon dentro del núcleo es muy cercano a 0.
+\end{itemize}
+
+
+Posterior a la iniciación de los núcleos, se realiza el transporte de partículas.
+
+ \subsection{Transporte de partículas}
+ 
+ 
+ En el modelo de UrQMD los nucleones son representados como distibuciones de densidad con forma gaussiana \cite{QMD-Paper},
+ 
+ 
+ 
+ 
+ 
+\begin{align}
+    \psi(\mathbf{r}_{i},t) = \left(  \frac{2\alpha}{\pi} \right)^{\frac{3}{4}} exp\bigg[ -\alpha(\mathbf{r}_{j}- \mathbf{r0}_{j}(t) )^{2} + \frac{i}{\hbar}\mathbf{p}_{j}(t)\mathbf{r}_{j}  \bigg]\label{eq:densityDist}
+    \end{align}
+ 
+ El índice $j$ representa al nucleón $j$, mientras que el índice $i$ es la distribución de densidad del nucleón $i$ calculado en la ecuación (\ref{eq:densityDist}). La función de onda del núcleo $\Psi(\mathbf{r},t)$ está definida como el producto de las funciones de onda de todos los nucleones $\psi(\mathbf{r},t)$ dentro del núcleo, donde $\alpha$ es la constante de estructura fina, $\mathbf{r}$ es la posición de los nucleones y $\mathbf{r_{0}}$ es una función de la densidad del estado base de la materia nuclear $\rho_{0}$ utilizada en el modelo UrQMD.
+ 
+
+\begin{align}
+    \Psi = \prod\limits_{j} \psi(\mathbf{r}_{j}, \mathbf{p}_{j},t)
+\end{align}
+
+
+Las ecuaciones de movimiento implementadas en el código de UrQMD para modelar la dinámica de los nucleones se pueden encontrar en el archivo $propot.f$. También se puede revisar la información en la documentación oficial de UrQMD \cite{UrQMD-2}.
+
+Además dichas ecuaciones de movimiento están descritos con la parte real de la interacción nucleón-nucleón. La dinámica es simulada por el Hamiltoniano clásico, en el archivo de UrQMD en el que se agregan los parámetros de entrada, este archivo es: $inputfile$. Existen dos posibilidades para seleccionar la dinámica que se deseé utilizar, seleccionando la ecuación de estado $eos$ en el archivo $inputfile$.
+
+
+
+\begin{itemize}
+    \item eos = 0: La propagación es libre, es decir, se realiza sin considerar ningún potencial.
+    \begin{equation}
+        \label{eq:eos0}
+        \mathcal{H} = \sum\limits_{j} E^{kin}_{j} 
+    \end{equation}
+    
+    \item eos = 1: La propagación es con interacciones a través de los potenciales seleccionados en el archivo $propot.f$, estos pueden ser la distribución de Skyrme, el potencial de Yukawa, interacciones de Coulomb y de Pauli.
+    
+    
+    \end{itemize}
+
+    \begin{align}\label{eq:eos1}
+        \mathcal{H} &= \sum\limits_{j} E^{kin}_{j} + \frac{1}{2}\sum\limits_{j}\sum\limits_{k}\left( E^{Sk2}_{jk} + E^{Yukawa}_{jk}+E^{Coulomb}_{jk}+
+       E^{Pauli}_{jk}\right)\nonumber\\
+       &+ \frac{1}{6}\sum\limits_{j}^{N}\sum\limits_{k}^{N}\sum\limits_{l}^{N} E_{jkl}^{Sk3}
+    \end{align}
+    
+El hamiltoniano en UrQMD (\ref{eq:eos0}) y (\ref{eq:eos1}) se calcula a partir de la energía cinética de cada partícula. En el caso de seleccionar la propagación en UrQMD con potenciales, se realiza un doble loop para calcular los potenciales de Skyrme, Yukawa, Coulomb y Pauli considerando todas las partículas. En la ecuación (\ref{eq:eos1}) los índices $j$, $k$ representan las partículas que se utilizan en el Hamiltoniano. El cálculo se hace a partir de la partícula $j=1$ hasta el total de partículas menos uno, y el valor del índice $k$ va de $j+1$ hasta el número total de partículas.  Las expresiones matemáticas se pueden encontrar en la referencia \cite{UrQMD-1}.
+Para calcular la posición y momento después de cada tiempo se resuelven las ecuaciones canónicas de Hamilton. Al iniciar el paso de tiempo se resuelve la ecuación de momento y al finalizar se resuelve la ecuación de posición. 
+    
+\begin{equation}
+    \dot{\mathbf{r}} = \frac{\partial \mathcal{H}  }{\partial \mathbf{p}}
+\qquad     \dot{\mathbf{p}} = -\frac{\partial \mathcal{H}  }{\partial \mathbf{r}}\label{eq:CanHamilton}
+\end{equation}
+
+Es importante mencionar que en UrQMD solo se puede utilizar la opción de $eos 1$, es decir, considerar potenciales en la propagación si la energía de colisión en el centro de masa es menor a 3.3 GeV \cite{WEB:urqmd-guide}.
+ Al finalizar la subrutina de propagación de partículas se utilizan otras subrutinas para incluir decaimientos, colisiones múltiples, etc.
+ 
+ 
+ \subsection{Colisiones en UrQMD}
+
+El proceso de colisión que calcula UrQMD se calcula al inicio de cada paso temporal,  consiste en la siguiente desigualdad
+
+\begin{align}\label{eq:colision_condition}
+    d_{trans}  \leq  \sqrt{\frac{\sigma_{tot}}{\pi}}
+\end{align}
+
+Donde la sección eficaz total $\sigma_{tot}$ depende de la energía en el centro de masa $\sqrt{s}$ y $d_{trans}$ es la distancia relativa entre dos partículas. Si se cumple la ecuación (\ref{eq:colision_condition}) se considera que dichas partículas colisionaron en caso contrario las partículas no colisionaron y se continúa la subrutina de propagación. 
+Debido a que las partículas se están moviendo a velocidades relativistas, la distancia entre estas no es la usual distancia euclidiana $d = \sqrt{\sum_{i}(p_{i}-q_{i})^{2}}$, donde $i$ va de $1$ hasta $3$, recorriendo así las $3$ coordenadas espaciales, $p$ y $q$ son dos puntos en el espacio. En el modelo de UrQMD las partículas viajan en dirección $z$. El plano transverso, es el plano perpendicular al eje $z$, siendo este el plano $xy$. Por lo tanto, para verificar si se cumple la condición (\ref{eq:colision_condition}), se calcula la distancia transversa como:
+
+
+\begin{align}\label{eq:dtrans}
+    d_{trans}  =  \sqrt{(\mathbf{q_{1}}-\mathbf{q_{2}})^{2} -\left(
+    \frac{(\mathbf{q_{1}}-\mathbf{q_{2}})\cdot(\mathbf{p _{1}'}-\mathbf{p_{2}'})}{\mathbf{p_{1}'}-\mathbf{p_{2}'}}\right)^{2}  }
+\end{align}
+
+En la ecuación (\ref{eq:dtrans}) se calcula la distancia transversa en función de las posiciones $\mathbf{q}$ y momentos $\mathbf{p}'$ en el marco de referencia en reposo.
+Entonces para resumir esta sección del código de UrQMD, la condición \eqref{eq:colision_condition} se calcula utilizando la ecuación \eqref{eq:dtrans}. Este proceso se realiza en cada partícula durante cada paso de tiempo. 
+ %Ahora para comentar un poco sobre la estructura, los efectos de los detectores en el experimento MPD-NICA se dará una breve introducción al experimento y a la colaboración MExNICA.
+
+En esta tesis se utilizó el generador de eventos UrQMD para simular las condiciones de las colisiones de núcleos sin tomar en cuenta los efectos de los detectores. En el capítulo siguiente, se comenta como se modelan los campos electromagnéticos en colisiones de iones pesados y las expresiones matemáticas a implementar en el código. La mayoría de los resultados son sin considerar potenciales en el Hamiltoniano en UrQMD ($eos=0$). En caso de utilizar potenciales ($eos=1$) se comentará explícitamente.
+
+
+%Como se comento al principio de este trabajo, el generador de eventos UrQMD se utiliza para simular las condiciones de las colisiones de núcleos sin tomar en cuenta los efectos de los detectores. Además, se dió una breve introducción sobre el experimento y la presencia de la colaboración mexicana en el experimento de MPD-NICA. Es importante mencionar la forma del detector BeBe, ya que en la sección de analísis de flujos se necesita conocer las posiciones y forma del detector para calcular el ángulo del plano del evento.
+

@@ -1,0 +1,13 @@
+[project]
+name = "nicafields"
+version = "0.1.0"
+description = "Lienard-Wiechert fields of colliding nuclei at NICA energies: an independent check of an MSc thesis"
+requires-python = ">=3.11"
+dependencies = ["numpy", "matplotlib"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

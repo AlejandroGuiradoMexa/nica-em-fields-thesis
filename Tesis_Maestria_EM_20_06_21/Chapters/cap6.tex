@@ -1,0 +1,327 @@
+\chapter{Resultados}
+\label{sec:resultados}
+
+Como en el experimento de NICA inicialmente se colisionarán núcleos de bismuto y oro en el rango de $3$ a 11 GeV. Todos los resultados que se presentan son a energías de 4, 9 y 11 GeV en el centro de masa.
+\section{Campos electromagnéticos de Lienard-Wiechert}
+Los resultados de los campos electromagnéticos son de las generaciones de eventos hechas en UrQMD sin agregar potenciales en la propagación. Se realizaron $100,000$ eventos sin evolución temporal y 100,000 eventos con evolución temporal desde 0.1 a 10 fm en pasos de 0.1 fm para colisiones AuAu y BiBi.
+
+En esta sección de resultados, las unicas ecuaciones a utilizar para calcular los campos electromagnéticos son las ecuaciones \eqref{eq:CamposNatural}.
+
+\subsection{En el momento inicial de colisión}
+
+El inicio de la colisión es el instante en el que los núcleos se traslapan completamente, únicamente distanciados por el parámetro de impacto del evento. En UrQMD se define el tiempo $t=$ 0.0 a este instante. 
+
+Como en el instante inicial de la colisión aún no se han producido colisiones, todas las partículas que en este caso son nucleones son espectadores. Pero, las únicas partículas cargadas son los protones de los núcleos que colisionan del haz. Entonces, en $t=0$ los campos electromagnéticos son únicamente generados por los protones.
+
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{figures/EM_4GeV_t0.pdf}
+    \caption{Campo magnético en dirección $y$ y valor absoluto de los campos electromagnéticos evento por evento en dirección  $x$ e $y$ evaluados en $t=0$, en el origen en función del parámetro de impacto para los protones en colisiones de AuAu con energía de colisión en el centro de masa de 4 GeV. }
+    \label{fig:t0-4GeV}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{figures/EM_9GeV_t0.pdf}
+    \caption{Campo magnético en dirección $y$ y valor absoluto de los campos electromagnéticos evento por evento en dirección  $x$ e $y$ evaluados en $t=0$, en el origen en función del parámetro de impacto para los protones en colisiones de AuAu con energía de colisión en el centro de masa de 9 GeV.}
+    \label{fig:t0-9GeV}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{figures/EM_11GeV_t0.pdf}
+    \caption{Campo magnético en dirección $y$ y valor absoluto de los campos electromagnéticos evento por evento en dirección  $x$ e $y$ evaluados en $t=0$, en el origen en función del parámetro de impacto para los protones en colisiones de AuAu con energía de colisión en el centro de masa de 11 GeV.}
+    \label{fig:t0-11GeV}
+\end{figure}
+Los brackets $\langle a\rangle$ representan el promedio evento por evento de $a$, mientras que el simbolo $|a|$ representa el valor absoluto de $a$. En las \cref{fig:t0-4GeV,fig:t0-9GeV,fig:t0-11GeV} se muestran la forma de la distribución de los campos electromagnéticos en el momento inicial de la colisión, se puede apreciar el incremento en la magnitud de los campos al aumentar la energía de colisión. Debido a que no se han hecho estos estudios a energías del experimento MPD-NICA no se puede comparar directamente, sin embargo existen estudios similares a energías del RHIC y del LHC \cite{Skokov-InitialTime,EM-WeiTian}. En dichos estudios donde la energía de colisión en el sistema de centro de masa es de 2 órdenes de magnitud mayor para el caso del RHIC y de 5 en el caso del LHC, se observa que la intensidad de los campos en dirección $y$ es también mayor. Esto se puede esperar debido a que las ecuaciones de campos de campo electromagnéticos de Lienard-Wiechert (\ref{eq:CamposNatural}) dependen directamente de la velocidad de la partícula, la velocidad de los nucleones dependen de la energía de colisión.
+Los campos EM en el plano de la reacción se anulan debido a la simetría de carga, esto también ocurre en direccíon perpendicular al plano de la reacción $y$, si el parámetro de impacto es núlo. Sin embargo, el parámetro de impacto es diferente de cero, no hay simetría de carga respecto al plano de la reacción y el campo magnético en dirección $y$ es muy intenso, del orden de la masa del Pión al cuadrado.
+
+Para mostrar como se distribuyen los campos magnéticos en colisiones centrales y periféricas, se muestran los valores de los campos EM en el plano transverso.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.27]{figures/EM_prob2.png}
+    \caption{Distribución de probabilidad $P(B_{x},B_{y})$ de 10,000 eventos en colisiones de AuAu a energía de colisión $\sqrt{s_{NN}}=9$ GeV, en $\mathbf{r}=0$ y $t=0$ con $b$ fijo igual a 0 y 10 fm.}
+    \label{fig:TwoProb_B}
+\end{figure}
+La densidad de probabilidad de los campos magnéticos se define como:
+
+
+\begin{equation}
+    P(B_{x},B_{y}) =\frac{1}{N}\frac{d^{2}N}{dB_{x}dB_{y}}
+\end{equation}
+
+Mientras, que la densidad de probabilidad en una dimension es:
+
+
+\begin{equation}
+    P(B_{x}) =\int dP(B_{x}) P(B_{x},B_{y})
+\end{equation}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{figures/B_ProbOne.pdf}
+    \caption{Distribución de probabilidad $P(B_{x}), P(B_{y})$ de 10,000 eventos en colisiones de Au+Au a energía de colisión $\sqrt{s_{NN}}=9$ GeV, en $\mathbf{r}=0$ y $t=0$ con $b$ fijo igual  0 y 10 fm.}
+    \label{fig:OneProb_B}
+\end{figure}
+En las figuras \ref{fig:TwoProb_B} y \ref{fig:OneProb_B} se grafican las probabilidades de los valores de los campos magnéticos en colisiones totalmente centrales y perífericas, y se observa que para colisiones periféricas el campo magnético en dirección $y$ tiene el pico en un valor diferente de $0$, aproximadamente en 0.06 fm, mientras que para colisiones totalmente centrales es más probable que los campos magnéticos en dirección $x$ e $y$ tengan una magnitud cercana a cero.
+
+
+
+\subsection{Evolución temporal en dirección $x$, $y$ y $z$}
+
+Para calcular la evolución temporal de los campos electromagnéticos, se utilizan las ecuaciones \eqref{eq:CamposNatural} en cada paso de tiempo. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{figures/Fig1-4GeV.pdf}
+    \caption{Evolución temporal del campo magnético en dirección $y$ producido por protones espectadores en $\mathbf{r}=0$ para colisiones de AuAu y BiBi con una energía de colisión en el sistema de centro de masa de 4 GeV. La muestra es de 100,000 eventos minimum bias en UrQMD con un paso temporal de 0.1 fm en un rango de 0 a 10 fm. }
+    \label{fig:fig1-4}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{figures/Fig1-9GeV.pdf}
+    \caption{Evolución temporal del campo magnético en dirección $y$ producido por protones espectadores en $\mathbf{r}=0$ para colisiones de AuAu y BiBi con una energía de colisión en el sistema de centro de masa de 9 GeV. La muestra es de 100,000 eventos minimum bias en UrQMD con un paso temporal de 0.1 fm en un rango de 0 a 10 fm. }
+    \label{fig:fig1-9}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{figures/Fig1-11GeV.pdf}
+    \caption{Evolución temporal del campo magnético en dirección $y$ producido por protones espectadores en $\mathbf{r}=0$ para colisiones de AuAu y BiBi con una energía de colisión en el sistema de centro de masa de 11 GeV. La muestra es de 100,000 eventos minimum bias en UrQMD con un paso temporal de 0.1 fm en un rango de 0 a 10 fm. }
+    \label{fig:fig1-11}
+\end{figure}
+
+En las \cref{fig:fig1-4,fig:fig1-9,fig:fig1-11} se muestra la evolución temporal de los campos magnéticos. Se aprecia que los campos magnéticos en dirección $z$ y $x$ se anulan. Esto se debe a la simetría de carga respecto al plano de la reacción. Por otro lado, en la dirección perpendicular al plano de la reacción se presenta una asimetría de carga, la cual genera los campos magnéticos mostrados anteriormente. Este estudio es de gran importancia debido a que en experimentos con energías mayores a la del experimento MPD-NICA, el pulso de los campos magnéticos es mucho menor, del orden 0.3 fm para el experimento RHIC \cite{EM-EvolutionTime} y de aproximadamente 0.05 fm en el experimento LHC \cite{EM-WeiTian}. Es interesante notar que aunque el campo magnético es menos intenso que en estos experimentos, los campos magnéticos podrían afectar más en la dinámica de las partículas cargadas debido a que la duración del pulso es mayor. Además, se observa que los campos magnéticos producidos por protones espectadores en núcleos de oro y bismuto tienen aproximadamente la misma magnitud y comportamiento. Esto es debido a que ambos núcleos tienen casi el mismo número atómico, 79 en el caso del oro y 89 para el bismuto. 
+
+\subsubsection{Integral sobre el pulso de los campos magnéticos}
+El pulso temporal de los campos magnéticos a distintas energías varía en duración y magnitud. Este efecto se debe a la velocidad con la que viajan los protones espectadores, a mayor energía de colisión mayor velocidad, por lo tanto el campo magnético es más intenso y menos duradero.
+
+    Para comparar el valor de la integral sobre las areas de los pulsos a distintas energías, su utilizaron las áreas de los pulsos de los campos magnéticos de las \cref{fig:fig1-4,fig:fig1-9,fig:fig1-11} y se calculó también para energías más altas de 100 y 200 GeV. Las gráficas a estas energías no se incluyen en el trabajo por ser a energías muy superiores a las del experimento MPD-NICA. Sin embargo, gráficas similares se pueden encontrar en la bibliografía \cite{Skokov-timeEvol}. 
+    
+    \begin{equation}\label{eq:campos_constantes}
+  -\frac{e}{m_{\pi}^{2}}\int_{t}B_{y}(\mathbf{r},t)dt = C_{E}
+    \end{equation}
+    El campo magnético de la ecuación (\ref{eq:campos_constantes}) es el que se comentó en la ecuación (\ref{eq:CamposNatural}). La constante $C_{E}$ es el valor de la integral en la duración del pulso para cada rango de energía. 
+    \begin{table}[H]
+    \begin{center}
+\begin{tabular}{ c|c|c|c|c|c } 
+ \hline
+ $\sqrt{s_{NN}}$ [GeV] & 4 & 9 &11 & 100 & 200  \\ \hline 
+ $C_{E}$ [s] & 0.377 & 0.423&  0.454  &  0.472 & 0.585 \\ 
+ \hline
+\end{tabular}
+\end{center}
+\caption{Valores de la integral en el tiempo de los campos magnéticos mostrados en las \cref{fig:fig1-4,fig:fig1-9,fig:fig1-11} para diferentes energías de colisión en el centro de masa. } 
+\end{table}
+
+\subsection{Evolución temporal en rangos de centralidad en dirección $y$}
+
+
+Como se observa en los resultados de las \cref{fig:fig1-4,fig:fig1-9,fig:fig1-11}, los campos magnéticos unicamente son relevantes en dirección perpendicular al plano transverso, es decir, en dirección $y$.
+
+Por lo tanto, si en una muestra de eventos minimum bias seleccionamos en rangos de parámetros de impacto, se puede caracterizar los campos magnéticos dependiendo del rango de centralidad. Esto se muestra en las \cref{fig:fig2-4,fig:fig2-9,fig:fig2-11}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.75]{figures/fig2-4GeV.pdf}
+    \caption{Evolución temporal de campos electromagnéticos producidos por protones espectadores en $\mathbf{r}=0$ para colisiones de AuAu y BiBi con una energía de colisión en el sistema de centro de masa de 4 GeV y seccionados por rangos de parámetro de impacto. La muestra es de 100,000 eventos en UrQMD con un paso temporal de 0.1 fm en un rango de 0 a 10 fm. }
+    \label{fig:fig2-4}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.75]{figures/fig2-9GeV.pdf}
+    \caption{Evolución temporal de campos electromagnéticos producidos por protones espectadores en $\mathbf{r}=0$ para colisiones de AuAu y BiBi con una energía de colisión en el sistema de centro de masa de 9 GeV y seccionados por rangos de parámetro de impacto. La muestra es de 100,000 eventos en UrQMD con un paso temporal de 0.1 fm en un rango de 0 a 10 fm. }
+    \label{fig:fig2-9}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.75]{figures/fig2-11GeV.pdf}
+    \caption{Evolución temporal de campos electromagnéticos producidos por protones espectadores en $\mathbf{r}=0$ para colisiones de AuAu y BiBi con una energía de colisión en el sistema de centro de masa de 11 GeV y seccionados por rangos de parámetro de impacto. La muestra es de 100,000 eventos en UrQMD con un paso temporal de 0.1 fm en un rango de 0 a 10 fm. }
+    \label{fig:fig2-11}
+\end{figure}
+
+
+Como ya se ha comentado en los experimentos de colisiones de iones pesados, uno de los parámetros que se pueden obtener indirectamente es la centralidad. La cual, se puede corelacionar con el parámetro de impacto. Tomando valores arbitrarios de parámetros de impacto para condiciones centrales, semi-centrales y periféricas. Como era de esperarse, los campos magnéticos en dirección $y$ son más intensos en colisiones periféricas debido a la afluencia de protones espectadores, los cuales tienen una velocidad muy alta. Analticamente se puede observar de la expresión del campo magnético de LW. La cual tiene el término $(1-v^{2})^{-\frac{3}{2}}$, por lo que mientras más cercana sea la velocidad de las partículas cargadas a la velocidad de la luz, mayor será la intensidad del campo magnético.
+
+\subsection{Evolución temporal variando el punto de observación en el plano transverso}
+
+En los resultados anteriores los campos magnéticos están siendo evaluados en el origen, es decir, en $\mathbf{r} = 0$. El objetivo es analizar como cambian los campos magnéticos si se varía el punto de observación en el plano transverso. Recordando que en las ecuaciones \eqref{eq:CamposNatural}, el vector de posición $\mathbf{R}$ es:
+
+
+\begin{equation}
+    \mathbf{R} = |\mathbf{r }- \mathbf{r}'|
+\end{equation}
+Donde $\mathbf{r}$ es el vector que va del origen al punto de observación y $\mathbf{r}'$ es el vector que va del origen al punto donde se encuentra la partícula cargada.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{figures/fig4_AuAu-4GeV.pdf}
+    \caption{Evolución temporal de campos electromagnéticos producidos por protones espectadores en función de $\mathbf{r}$ para colisiones de AuAu y BiBi con una energía de colisión en el sistema de centro de masa de 4 GeV. La muestra es de 1,000 eventos minimum bias en UrQMD con un paso temporal de 0.1 fm en un rango de 0 a 10 fm. }
+    \label{fig:fig4-4AuAu}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{figures/fig4_AuAu-9GeV.pdf}
+    \caption{Evolución temporal de campos electromagnéticos producidos por protones espectadores en función de $\mathbf{r}$ para colisiones de AuAu y BiBi con una energía de colisión en el sistema de centro de masa de 9 GeV. La muestra es de 1,000 eventos minimum bias en UrQMD con un paso temporal de 0.1 fm en un rango de 0 a 10 fm.}
+    \label{fig:fig4-9AuAu}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{figures/fig4_AuAu-11GeV.pdf}
+    \caption{Evolución temporal de campos electromagnéticos producidos por protones espectadores en función de $\mathbf{r}$ para colisiones de AuAu y BiBi con una energía de colisión en el sistema de centro de masa de 11 GeV. La muestra es de 1,000 eventos minimum bias en UrQMD con un paso temporal de 0.1 fm en un rango de 0 a 10 fm.}
+    \label{fig:fig4-11AuAu}
+\end{figure}
+
+Los resultados anteriores nos muestran que dependiendo de la ubicación del punto de observación la evolución temporal de los campos magnéticos varía y que es mayor al evaluarse en el origen.
+
+
+\section{Análisis de flujos}
+
+El análisis de flujos es descrito en la sección \ref{sec:flujohadrones}, los principales resultados a mostrar en este trabajos son: la resolución del ángulo del plano del evento utilizando el detector BeBe y el estudio de la variación en los flujos de momento si se incluye los campos electromagnéticos en la dinámica de UrQMD. El estudio se realizó para 1 millón de eventos en colisiones AuAu a 11 GeV y con 100 mil eventos en colisiones de BiBi a 9 GeV. Se estimó el ángulo del plano del evento utilizando solo los anillos centrales, y todos los anillos del detector BeBe. Estos anillos se pueden ver en la figura \ref{fig:detectorBeBe_Rings}.
+
+\subsection{Resolución del ángulo del plano del evento}
+
+
+La ecuación general para calcular el ángulo del plano del evento utilizando el método estándar es:
+
+\begin{align}
+    \Psi_n =   \frac{1}{n} \tan^{-1}\left[  \frac{  \sum_{i}^{N} w^{i}\sen(n\phi_i) }{ \sum_{i}^{N} w^{i} \cos(n\phi_i)} \right]
+\end{align}
+
+En este trabajo se utilizó como pesos($w$) al momento transverso, la energía depositada y multiplicidad por celda. 
+\begin{itemize}
+    \item $w = p_{t}$: $N$ es el número de partículas por evento, $w$ es el peso a utilizar en el método estándar del plano del evento, este caso es el peso es el momento tranvserso del partícula y $\phi$ es el ángulo en plano transverso dado por los momentos $p_{x}$ e $p_{y}$, entonces $\phi = \tan^{-1}(p_{y}/p_{x})$.
+    
+    \item $w = E_{Loss}$: $N$ es el número de celdas del detector BeBe, $w$ es el peso a utilizar en el método estándar del plano del evento, este caso es la energía depositada por las partículas que llegaron al detector en cada celda y $\phi$ es el ángulo en plano transverso dado por los los centroides  $x_{Celda}$ e $y_{Celda}$, entonces $\phi = \tan^{-1}(y_{Celda}/x_{Celda})$.
+    
+    
+    \item $w = multiplicidad$: La multiplicidad se define como el número de partículas que fueron detectadas como hits en el detector, es decir, como partículas que alcanzaron el detector y además cumplieron con las condiciones requeridas del detector BeBe para considerarlas como hits.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.6]{figures/ResolucionBeBe_AuAuRINGS1-6.pdf}
+    \caption{Resolución del ángulo del plano del evento calculado utilizando el método estándar del ángulo del plano del evento con diferentes pesos y utilizando todos los anillos del detector BeBe. Calculado con 1,000,000 colisiones de Au-Au a $\sqrt{{s_{NN}}}=11$ GeV generadas en UrQMD y transportado por los detectores utilizando la paquetería de MPD-ROOT.}
+    \label{fig:ResAuAu1-6}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.6]{figures/ResolucionBeBe_AuAuRINGS1-2.pdf}
+    \caption{Resolución del ángulo del plano del evento calculado utilizando el método estándar del ángulo del plano del evento con diferentes pesos y utilizando los anillos centrales (1 y 2) del detector BeBe. Calculado con 1,000,000 colisiones de Au-Au a $\sqrt{{s_{NN}}}=11$ GeV generadas en UrQMD y transportado por los detectores utilizando la paquetería de MPD-ROOT.}
+    \label{fig:ResAuAu1-2}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{figures/ResolucionBeBe_BiBiRINGS1-6.pdf}
+    \caption{Resolución del ángulo del plano del evento calculado utilizando el método estándar del ángulo del plano del evento con diferentes pesos y utilizando todos los anillos del detector BeBe. Calculado con 100,000 colisiones de Bi-Bi a $\sqrt{{s_{NN}}}=9$ GeV generadas en UrQMD y transportado por los detectores utilizando la paquetería de MPD-ROOT.}
+    \label{fig:ResBiBi1-6}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{figures/ResolucionBeBe_BiBiRINGS1-2.pdf}
+    \caption{Resolución del ángulo del plano del evento calculado utilizando el método estándar del ángulo del plano del evento con diferentes pesos y utilizando los anillos centrales (1 y 2) del detector BeBe. Calculado con 100,000 colisiones de Bi-Bi a $\sqrt{{s_{NN}}}=9$ GeV generadas en UrQMD y transportado por los detectores utilizando la paquetería de MPD-ROOT.}
+    \label{fig:ResBiBi1-2}
+\end{figure}
+En las \cref{fig:ResAuAu1-2,fig:ResAuAu1-6,fig:ResBiBi1-6,fig:ResBiBi1-2} se ve que el momento transverso es el peso que aumenta la resolución del ángulo del plano del evento considerando todos los anillos y solo los anillos centrales en colisiones de AuAu y BiBi. Esto se debe a que los flujos de momento dependen directamente del momentro transverso y de la pseudorapidez como se ve en la ecuación (\ref{distr}). El detalle está en que experimentalmente no se puede obtener el momento transverso por partícula, por otro lado, la multiplicidad y energía depositada por celda se pueden obtener experimentalmente como resultado del análisis de los datos recolectados por los detectores del experimento. Por esto, la multiplicidad y energía depositada por celda se puede utilizar como peso en el método del ángulo del plano del evento con los datos obtenidos en el experimento.
+ A continuación, en los cuadros \ref{resultados:BeBe1-2}  y \ref{resultados:BeBe1-6} se muestran los valores de la resolución del ángulo del plano del evento considerando el primer y segundo anillo y todos los anillos, mostrados en las \cref{fig:ResAuAu1-2,fig:ResAuAu1-6,fig:ResBiBi1-6,fig:ResBiBi1-2}.
+ 
+
+\begin{landscape}
+    \vspace*{5em}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|c|c|c|c|c|c|c|c}
+       Centralidad(\%)  & 5& 20& 30&40 &50 &60 &70 &80&90 \\ \hline
+        \multicolumn{10}{c}{\textbf{Peso igual al momento transverso} $w = p_{T}$}  \\ \hline
+       Au-Au a $\sqrt{s_{NN}}=11GeV$ &18.52& 32.55 & 35.57& 30.91 & 24.8 & 17.61& 9.77&4.85 &1.66\\  \hline
+        Bi-Bi a $\sqrt{s_{NN}}=9GeV$ &16.51 & 33.89 & 35.92 & 31.49 & 24.82 & 15.19 & 8.13 & 3.76 & 1.71\\\hline
+        \multicolumn{10}{c}{\textbf{Peso igual a energía depositada por celda} $w = E_{LOSS}$}  \\ \hline
+       Au-Au a $\sqrt{s_{NN}}=11GeV$ &11.72 & 19.87 & 23.70 & 23.47 & 19.27 & 15.19 & 9.24 & 4.68 & 1.01\\  \hline
+        Bi-Bi a $\sqrt{s_{NN}}=9GeV$ & 9.08 & 20.96 & 25.75 & 23.22 & 18.88 & 14.03 & 6.47 & 4.04 & 2.86\\\hline
+        \multicolumn{10}{c}{\textbf{Peso igual a la multiplicidad por celda} $w =multiplicity$}  \\ \hline
+       Au-Au a $\sqrt{s_{NN}}=11GeV$ &13.41 & 25.02 & 30.11 & 31.22 & 25.94 & 19.89 & 12.56 & 5.82 & 1.71\\  \hline
+        Bi-Bi a $\sqrt{s_{NN}}=9GeV$ &11.63 & 25.85 & 34.47 & 30.22 & 26.86 & 18.96 & 10.24 & 6.14 & 2.44\\
+
+    \end{tabular}
+    \caption{Tabla de la resolución del ángulo del plano del evento para 100,000 colisiones de Bi-Bi a $\sqrt{{s_{NN}}}=9$ GeV y 1,000,000 de colisiones de Au-Au a $\sqrt{{s_{NN}}}=11$ GeV generadas en UrQMD y transportado por los detectores utilizando la paquetería de MPD-ROOT considerando unicamente los hits en el primer y segundo anillo del detector BeBe.}
+\label{resultados:BeBe1-2}
+\end{table}
+\end{landscape}
+
+
+ \begin{landscape}
+    \vspace*{4.5em}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|c|c|c|c|c|c|c|c}
+       Centralidad(\%)  & 5& 20& 30&40 &50 &60 &70 &80&90 \\ \hline
+        \multicolumn{10}{c}{\textbf{Peso igual al momento transverso} $w = p_{T}$}  \\ \hline
+       Au-Au a $\sqrt{s_{NN}}=11GeV$ &20.17 & 38.01 & 37.91 & 31.08 & 21.78 & 13.69 & 6.43 & 2.49 & 1.09\\  \hline
+        Bi-Bi a $\sqrt{s_{NN}}=9GeV$ & 21.60 & 39.74 & 38.02 & 29.93 & 22.19 & 12.19 & 5.47 & 2.74 & 0.69\\\hline
+        \multicolumn{10}{c}{\textbf{Peso igual a energía depositada por celda} $w = E_{LOSS}$}  \\ \hline
+       Au-Au a $\sqrt{s_{NN}}=11GeV$ & 6.59 & 16.14 & 18.96 & 19.39 & 14.49 & 10.79 & 6.94 & 3.72 & 1.25\\  \hline
+        Bi-Bi a $\sqrt{s_{NN}}=9GeV$ &7.20 & 17.72 & 21.5 & 19.06 & 15.39 & 10.51 & 4.53& 3.71 & 2.03\\\hline
+        \multicolumn{10}{c}{\textbf{Peso igual a la multiplicidad por celda} $w =multiplicity$}  \\ \hline
+       Au-Au a $\sqrt{s_{NN}}=11GeV$ &6.97 & 19.64 & 23.68 & 25.22 & 19.80 & 14.13 & 9.08 & 3.96 & 1.14\\  \hline
+        Bi-Bi a $\sqrt{s_{NN}}=9GeV$ &7.58 & 20.69 & 27.21 & 24.05 & 20.22 & 14.80 & 7.34 & 4.69 & 1.99\\
+    \end{tabular}
+    \caption{Tabla de la resolución del ángulo del plano del evento para 100,000 colisiones de Bi-Bi a $\sqrt{{s_{NN}}}=9$ GeV y 1,000,000 de colisiones de Au-Au a $\sqrt{{s_{NN}}}=11$ GeV generadas en UrQMD y transportado por los detectores utilizando la paquetería de MPD-ROOT considerando los 6 anillos del detector BeBe.}
+\label{resultados:BeBe1-6}
+\end{table}
+ \end{landscape}
+
+\clearpage
+\subsection{Cambios en los flujos de momento al agregar los campos electromagnéticos en UrQMD}
+
+Por último, se analiza si los campos electromagnéticos afectan los flujos de momentos en colisiones de AuAu a energías del experimento MPD-NICA.
+Algunas modificaciones se tuvieron que realizar para agregar los campos electromagnéticos en el código de UrQMD. 
+
+
+\begin{enumerate}
+    \item En la ecuación (\ref{eq:eos1}) se calcula el potencial de Skyrme como ecuación de estado. Debido a que en UrQMD solo está la ecuación de estado de Skyrme clásica no se utiliza.
+    \item Por defecto, en UrQMD los potenciales se calculan utilizando un valor grupal de todas las cargas. En los análisis previos, los campos electromagnéticos se calcularon individualmente para cada carga, y se sumaron todas las partículas de cada evento para obtener los campos evento por evento.
+    \item Se agregó en el código la fuerza de Lorentz en la subrútina que calcula las ecuaciones canónicas de Hamilton.
+    \item Se eliminó la condición de UrQMD que limita la energía de colisión en el centro de masa cuando se utilizan los potenciales en la propagación. Así se pueden generar eventos a enegías del experimento MPD-NICA incluyendo potenciales en la propagación.
+\end{enumerate}
+
+Finalmente las ecuaciones canónicas de Hamilton que se implementaron en el código de UrQMD son:
+\begin{align}
+    \dot{\mathbf{r}} &= \frac{\partial \mathcal{H}  }{\partial \mathbf{p}}
+\qquad     \dot{\mathbf{p}} = -\frac{\partial \mathcal{H}  }{\partial \mathbf{r}} +F_{Lorentz}  \nonumber\\
+   \dot{\mathbf{r}} &= \frac{\partial \mathcal{H}  }{\partial \mathbf{p}}
+\qquad     \dot{\mathbf{p}} = -\frac{\partial \mathcal{H}  }{\partial \mathbf{r} } + e\mathbf{E}+ \frac{\mathbf{P}}{E}\times \mathbf{B}\label{eq:urqmdLorentzUrqmd}
+\end{align}
+
+Donde $\mathbf{E}$ y $\mathbf{B}$ están definidos en la ecuación (\ref{eq:CamposNoNatural}).
+\subsubsection{Flujo directo y elíptico}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.75]{figures/Comparacion_W0_MF_rapidity_pt.pdf}
+    \caption{Flujo directo y elíptico de protones y piones cargados agregando los efectos de los campos magnéticos a la dinámica de UrQMD. Los eventos son de Au+Au a energía de colisión $\sqrt{s_{NN}}=11$ GeV, con  parámetro de impacto fijo e igual a $ 7$ fm y con tiempo fijo $t = $ 100 fm. }
+    \label{fig:v1_v2}
+\end{figure}
+
+En la figura \ref{fig:v1_v2} aprecia que los campos magnéticos no afectan en los flujos directo y elíptico. Esto se podría deber al enfoque utilizado para calcular los campos electromagnéticos en UrQMD. El cual  fue con las ecuaciones de Lienard-Wiechert, estas conclusiones son consistentes con resultados publicados a energías más bajas \cite{Ref_Malena}. 
+
+

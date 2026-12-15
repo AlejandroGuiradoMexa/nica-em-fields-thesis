@@ -1,0 +1,137 @@
+\chapter{Cálculo de campos electromagnéticos en colisiones de iones pesados}
+\label{sec:campos}
+
+
+
+Como en cualquier problema de Física es necesario pensar de que forma se puede modelar el problema capturando las partes escenciales y con la capacidad de obtener resultados aceptables. Por ejemplo, en el caso del movimiento de un proyectil, es muy común hacer ciertas consideraciones que facilitan la resolución matemática o computacional del problema, tales como: modelar al proyectil como un punto en el centro de masa, asumiento que no existe resistencia del aire o algunas otras fuerzas de empuje, etc. Si el problema se trata desde la perspectiva más realista posible, de ser un problema simple se puede convertir en uno muy complejo y computacionalmente demandante. 
+
+Por esta razón, primero se intenterá modelar el problema de una forma computacionalmente simple sin perder el sentido físico del problema. En este caso se quiere modelar la produción de campos electromagnéticos en colisiones de iones pesados relativistas considerando un conjunto de cargas en movimiento, inicialmente los protones y posterior a la colisión cualquier remanente con carga crea e interactúa con los campos electromagnéticos. Entonces el problema se reduce a calcular los campos electromagnéticos producidos por partículas cargadas en movimiento a velocidades cercanas a las de la luz. Esto implica que es necesario considerar que debido a la alta energía con la que colisionan los núcleos, las velocidades de los nucleones antes de colisionar y las velocidades de las partículas remanentes después de colisionar son muy cercanas a la velocidad de la luz. Por lo tanto, se tiene que tomar en cuenta el efecto relativista, es decir las ecuaciones que modelen correctamente los campos electromagnéticos en colisiones de iones pesados relativistas deben de tener un factor de corrección para velocidades relativistas. En las ecuaciones de la relatividad especial, el factor de corrección es usualmente llamado factor gamma ($\gamma$), el cual surge al realizar la transformación lineal entre dos sistemas de referencia inerciales considerando que la velocidad con la que se mueve uno respecto a otro es muy cercano a la velocidad de la luz. Este factor se define como $\gamma = (1-(v/c)^{2})^{\frac{1}{2}}$, el cual restringe que la velocidad ($v$) del objeto a estudiar sea mayor a la velocidad de la luz. Las ecuaciones de Maxwell son consistentes con la teoría de la relatividad especial, es decir que las ecuaciones de Maxwell se mantienen en cualquier sistema de referencia inercial, esto implica que es posible utilizar el modelo de partículas cargadas que viajan a velocidad de la luz partiendo de las ecuaciones de Maxwell \cite{zangwill_2012}. 
+Por otra parte,  la Física del electromagnetismo se modela con teoría de campos. Lo importante a resaltar es el hecho de que el efecto de los campos electromagnéticos en cualquier punto del espacio no es instantáneo, está limitado por la velocidad de la luz, por esta razón se considera un nuevo parámetro llamado tiempo retardado. El cual está relacionado con el tiempo que tarda la luz en viajar de un punto a otro. Es decir, si se quiere evaluar el campo en algún punto ($P$) y el campo está siendo generado en otro punto ($E$) debido a que los efectos del campo electromagnéticos viajan a la velocidad de la luz, el tiempo que tarda el observador en observar los efectos del campo es finito.
+\begin{figure}[H]
+\begin{center}
+\begin{tikzpicture}
+\draw[vecteur] [scale=1,domain=-2:3,thick] plot ({\x},{( -1/30*\x*\x+94/30});
+\draw (-3,0) -- (2,3) -- (0,0) -- (-3,0);
+\draw[vecteur] (-3,0) -- (0,0);
+\draw[vecteur] (-3,0) -- (2,3);
+\draw[vecteur] (0,0) -- (2,3);
+\draw (-3.2,0) node {O};
+\draw (2.3,3.2) node {q};
+\draw (2.2,2.7) node {E};
+\draw (1.6,1.25) node { $|\mathbf{r}- \mathbf{r'}|$};
+\draw (-1,1.5) node{$\mathbf{r'} $};
+\draw (-1.5,-0.4) node {$\mathbf{r} $};
+\filldraw[black] (2,3) circle (2pt);
+\draw (0.1,-0.3) node {P};
+\end{tikzpicture}
+\end{center}
+\caption[Dibujo de la trayectoria de una partícula con carga q]{Una carga q se mueve en el espacio a velocidad relativista. Los puntos O y P son el origen y el punto de observación respectivamente. $|\mathbf{r}-\mathbf{r'}|$ es la distancia entre la carga y el punto de observación.  } 
+\label{fig:tiempoderetardo}
+\end{figure} 
+
+Observando la Figura \ref{fig:tiempoderetardo} se puede obtener el tiempo de retardo en función de la distancia y el tiempo en relación con la velocidad, que en este caso es la velocidad de la luz. Como en este análisis se utilizan unidades naturales, la velocidad de la luz $c$ es igual a $1$.
+
+
+\begin{align}
+c&=\frac{|\mathbf{r}-\mathbf{r'}(t_{ret})|}{t-t_{ret}}\\
+1&=\frac{|\mathbf{r}-\mathbf{r'}(t_{ret})|}{t-t_{ret}}
+\end{align}
+Despejando el tiempo retardado en función de las posiciones y el tiempo no retardado.
+  \begin{equation}\label{tiemporetardado.1}
+  t_{ret}=t-|\mathbf{r}-\mathbf{r'}(t_{ret})|
+  \end{equation}
+  
+  Al introducir el concepto de tiempo de retardo en las ecuaciones de Maxwell se pueden obtener las ecuaciones de campo electromagnético de Lienard-Wiechert (LW)\footnote[2]{El desarrollo matemático es extenso e inecesario para este trabajo, sin embargo se puede encontrar paso a paso en trabajos previos y en libros \cite{mi-thesis,zangwill_2012}. }.
+  
+
+\begin{equation}
+\mathbf{E}(\mathbf{r},t)= \frac{q}{4\pi\epsilon_{0}} \left[ \frac{\mathbf{\hat{n}}}{R^{2}(1-\mathbf{R}\cdot\mathbf{v})} \right]_{t=t_{ret}} + \frac{q}{4\pi\epsilon_{0}} \frac{d}{dt}\left[ \frac{(\mathbf{\hat{n}}-\mathbf{v} )}{(1-\mathbf{R}\cdot\mathbf{v})R}  \right]_{t=t_{ret}}\label{campoelectrico.3}
+\end{equation}
+
+
+\begin{equation}
+\mathbf{B}(\mathbf{r},t)= \frac{\mu_{0}q}{4\pi} \left[ \frac{\mathbf{v}\times \mathbf{\hat{n}}}{R^{2}(1-\mathbf{R}\cdot\mathbf{v}  ) } \right]_{t=t_{ret}} + \frac{\mu_{0}q}{4\pi} \frac{d}{dt}\left[ \frac{(\mathbf{v}\times\mathbf{\hat{n}})}{(1-\mathbf{R}\cdot\mathbf{v})R}  \right]_{t=t_{ret}}\label{campomagnetico.3}
+\end{equation}
+
+Las ecuaciones \ref{campoelectrico.3} y \ref{campomagnetico.3} son las ecuaciones generales de Lienard-Wiechert para el campo eléctrico y magnético respectivamente. Sin embargo, debido tiene dos principales inconvenientes: ambas expresiones están evaluadas en el tiempo retardado y el segundo término se necesita derivar temporalmente. 
+
+
+
+\section{Ecuaciones de campo de Lienard-Wiechert }
+
+En las colisiones de iones pesados, a los protones que no colisionan se les llama protones espectadores. Dichos protones al no colisionar conservan la mayor parte de su energía cinética, por lo tanto,  la velocidad se puede modelar como constante. 
+Las ecuaciones de campo electromagnético de Lienard-Wiechert a velocidad constante son:
+  
+
+   \begin{equation}
+   \mathbf{B}(\mathbf{r},t)=\frac{\mu_{0}q}{4\pi}
+\frac{\mathbf{v}\times \mathbf{R} ( 1-v^{2})} { R^{3}(1-\frac{(|\mathbf{R}\times\mathbf{v}|)^{2}}{R^{2}})^{3/2}  }   \quad    \mathbf{E}(\mathbf{r},t)=\frac{q}{4\pi\epsilon_{0}}
+\frac{\mathbf{R} ( 1-v^{2})} { R^{3}(1-\frac{(|\mathbf{R}\times\mathbf{v}|)^{2}}{R^{2}})^{3/2}  }  \label{eq:CAMPOSEM} 
+  \end{equation}
+
+
+
+
+  
+ Recordando la situación Física del problema, los núcleos que van a colisionar se mueven en dirección del haz. Por lo tanto los protones se mueven en la misma dirección, si analizamos la ecuación del campo eléctrico se aprecia que el campo eléctrico está en dirección del movimiento. Mientras que los componentes del campo magnético están en el plano transverso al movimiento. En un experimento no resulta posible medir la intensidad de los campos magnéticos generados. Sin embargo, se pueden medir sus efectos experimentalmente por medio de observables tales como los flujos de partículas, como veremos en el siguiente capítulo.
+ 
+ 
+Otro detalle importante a considerar es que para poder calcular los campos electromagnéticos en algún punto del espacio y tiempo es necesario conocer las velocidades y posiciones de cada partícula. Sin embargo, el generador de eventos UrQMD no tiene como parámetro de sálida las velocidades, pero sí tiene los momentos. Por esta razón, se busca reescribir las ecuaciónes (\ref{eq:CAMPOSEM}) en términos de posiciones y momentos.
+
+Utilizando las expresiones del momento y energía relativistas
+
+\begin{align}
+    \mathbf{p} = \gamma m \mathbf{v}\qquad  E^{2} = |\mathbf{p}|^{2} + m^{2} \label{eq:EcuacionesRel}
+\end{align}{}
+
+Donde $\mathbf{p}$ es el vector de momento, $\mathbf{v}$ es el vector de velocidad, $\gamma=(1-v^{2})^{-1/2}$ es la constante que surge de las transformaciones de Lorentz y $m $ es la masa de cada partícula. Sustituyendo la expresión para la velocidad en las ecuaciones de campo electromagnético \eqref{eq:CAMPOSEM} y en términos de $\gamma$.
+
+\begin{align}
+    \mathbf{B}(\mathbf{r},t)&=\frac{\mu_{0}q}{4\pi}
+\frac{\mathbf{v}\times \mathbf{R} ( \gamma^{-2}) } { (R^{2}-|\mathbf{R}\times\mathbf{v}|^{2})^{3/2}  } \nonumber\\
+ & = \frac{\mu_{0}q}{4\pi}
+\frac{\mathbf{p}\times \mathbf{R} ( \gamma^{-2})( \gamma m)^{-1} } { (\gamma m)^{-2}((R\gamma m)^{2}-|\mathbf{R}\times\mathbf{p}|^{2})^{3/2}  } \nonumber\\
+& = \frac{\mu_{0}q}{4\pi}
+\frac{\mathbf{p}\times \mathbf{R} ( m^{2}) } { ((R\gamma m)^{2}-|\mathbf{R}\times\mathbf{p}|^{2})^{3/2}  }
+\end{align}{}
+
+Ahora, utilizando las siguientes ecuaciones que se pueden deducir de (\ref{eq:EcuacionesRel}):
+
+\begin{align}
+    m^{2} = E^{2}-|\mathbf{p}|^{2} \qquad E^{2} = (\gamma m)^{2}
+\end{align}{}
+
+Quedando finalmente las ecuaciones de campo electromagnético de Lienard-Wiechert en términos de momentos, energía y posiciones.
+
+\begin{align}
+     \mathbf{B}(\mathbf{r},t)=\frac{\mu_{0}q}{4\pi}
+\frac{\mathbf{p}\times \mathbf{R} ( E^{2}-|\mathbf{p}|^{2} ) } { ((R E)^{2}-|\mathbf{R}\times\mathbf{p}|^{2})^{3/2}  } \qquad 
+\mathbf{E}(\mathbf{r},t)=\frac{\mu_{0}q}{4\pi}
+\frac{\mathbf{R} ( E^{2}-|\mathbf{p}|^{2} ) } { ((R E)^{2}-|\mathbf{R}\times\mathbf{p}|^{2})^{3/2}  }\label{eq:CamposNoNatural}
+\end{align}
+Analizando ambas ecuaciones, se obtiene que las unidades son de $1/[L]^{2}$ donde $L$ es unidad de medida de distancia.  Por otro lado, sabemos que en unidades naturales se pueden convertir unidades de energía a distancia. Como en este trabajo, los generadores de eventos de colisiones de iones pesados suelen utilizar femtometros ($1\times 10^{-15}$ m) o usualmente llamados fermi. 
+
+\begin{equation}
+\hbar c = 197  {\mbox{ MeV fm}} \label{hbar}
+\end{equation}
+
+
+De la ecuación \eqref{hbar} se despeja fm en función de MeV para encontrar una relación entre distancia y energía.
+
+\begin{equation}
+1 \mbox{ fm}  = \frac{1}{197 \mbox{ MeV}} \label{ssss}
+\end{equation}
+Por último, en los resultados presentados en los artículos \cite{Skokov-InitialTime,Skokov-timeEvol,Skokov-PhotoProduction}, los campos electromagnéticos se escalan a la masa del pión neutro al cuadrado\footnote[3]{Los piones son de los hadrones más ligeros \cite{WEB:pdg}. Si el campo magnético tiene una magnitud de la masa del pión, esto indica que el campo magnético puede inyectar la energía suficente al sistema para contribuir al proceso de hadronización.  }. ($m_{\pi} = 135$ MeV). Para comparar resultados en este trabajo se presentarán también de esta forma. Multiplicando las ecuaciones en \eqref{eq:CamposNoNatural} por la unidad de carga eléctica $e$, recordando que la constante de estructura fina en en unidades naturales se define como $\alpha = \frac{e^{2}}{4\pi} =1/137$. Quedando finalmente:
+ 
+ 
+\begin{align}
+     \frac{e\mathbf{B}(\mathbf{r},t)}{m_{\pi}^{2}}&=\alpha\left(\frac{197}{135} \right)^{2}
+\frac{\mathbf{p}\times \mathbf{R} ( E^{2}-|\mathbf{p}|^{2} ) } { ((R E)^{2}-|\mathbf{R}\times\mathbf{p}|^{2})^{3/2}  }  \nonumber\\ 
+\frac{e\mathbf{E}(\mathbf{r},t)}{m_{\pi}^{2}}&=\alpha\left(\frac{197}{135} \right)^{2}
+\frac{\mathbf{R} ( E^{2}-|\mathbf{p}|^{2} ) } { ((R E)^{2}-|\mathbf{R}\times\mathbf{p}|^{2})^{3/2}  }\label{eq:CamposNatural}
+\end{align}
+
+
+Las ecuaciones (\ref{eq:CamposNatural}) nos permiten calcular los campos electromagnéticos en colisiones de iones pesados relativistas utilizando como generador de eventos a UrQMD. 
+ 
+ 

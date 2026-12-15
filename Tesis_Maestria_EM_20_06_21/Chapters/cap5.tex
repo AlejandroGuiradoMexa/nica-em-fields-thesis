@@ -1,0 +1,122 @@
+\chapter{Análisis de flujo de hadrones}
+\label{sec:flujohadrones}
+
+En colisiones no centrales, la forma de la región de interacción depende del parámetro de impacto de la colisión. Si el parámetro de impacto es cero, la forma de la región de interacción es una esfera centrada en el origen . Pero, si el parámetro de impacto no es nulo, la forma de interacción podría ser una elipse o en general  tendría un forma multimodal dependiendo del coeficiente $n$ que se esté calculando. En la evolución temporal de la colisión se crea una distribución de momento transversal azimutal debido a la anisotropía del volumen de reacción \cite{EPA_METHOD6}. 
+
+Para caracterizar este fenómeno, se utiliza una expansión de Fourier de la distribución de momentos con respecto al plano de reacción. El desarrollo para llegar a la expresión (\ref{distr}) y comentarios más detallados sobre el análisis de flujo de hadrones se pueden encontrar en el apéndice \ref{Ape:planovento}.
+
+
+\begin{align} 
+       E \frac{d^{3}N}{d^{3}p} &=\frac{1}{2\pi}\frac{d^{2}N}{p_{T}dp_{T} d\eta }\left[ 1 + 2\sum_{n=1}^{\infty}\langle \cos[n(\phi-\Psi_{RP}) ] \rangle  \cos[n(\phi-\Psi_{RP}) ] \right] \nonumber\\
+       &=\frac{1}{2\pi}\frac{d^{2}N}{p_{T}dp_{T} d\eta }\left[ 1 + 2\sum_{n=1}^{\infty}v_{n} (p_T,\eta) \cos[n(\phi-\Psi_{RP}) ] \right]  \label{distr}
+\end{align}
+
+Donde $ E $, $ N $, $ p^3 $, $p_T$, $\phi$ y $\eta$ son la energía de la partícula, el número de partículas, el momento en tres dimensiones,
+momento transversal, ángulo azimutal y pseudorapidez, respectivamente. Este resultado es muy importante porque la simplicidad del término $ v_{n} $ se puede comparar con predicciones teóricas o simulaciones para la aceptancia del detector. Además, podemos simular hasta el orden $ n $ del coeficiente $ v_ {n} $, cada uno está relacionado con las condiciones iniciales de colisión. Es importante mencionar que los coeficientes usualmente se denominan coeficientes armónicos \cite{Flow-Method, Flow-Method2}. Vamos a estudiar con más detalle solo los dos primeros coeficientes.
+
+\section{Ángulo del plano del evento}
+
+Dado que en los experimentos no es posible conocer las condiciones iniciales de colisión de núcleos, relacionamos la física producida con la observable, como la multiplicidad, el momento transverso, energías depositadas en detectores, etc. Conocer el plano del ángulo del evento es fundamental para muchos analísis en Física de colisiones de iones pesados, nos permite estudiar los flujos colectivos mencionados anteriormente, la resolución de un detector, entre otras cosas.
+
+\begin{figure}[H]
+\begin{center}
+\begin{tikzpicture}
+% coordinates
+    \draw[vecteur] (-0.5,0) -- (4,0) coordinate (x) node[below left] {$\mathit{p_{x}}$};
+    \draw[vecteur] (0,-0.5) -- (0,4) node[below left] (y) {$\mathit{p_{y}}$};
+% phasors
+    \draw[phasor] (0,0) -- ( 60:4) coordinate (pT)  node[right] {$p_{T}$};% used polar coordinates
+    \draw[phasor] (0,0) -- ( 30:4) coordinate (Q)  node[right] {$\mathbf{Q}$};% used polar coordinates
+% angles drawn by pic
+%\coordinate (X)   at (0,0);
+%\draw
+    %pic[black,"$\Psi_{RP}$",angles] {angle=x--X--Q}
+    %pic["$\phi$'",angles] {angle=Q--X--pT};
+\draw[ -] (1,0) arc (0:60:1);
+\node (a) at (0.85,0.85) {$\phi$};  
+\draw (0,0) -- (2,0) arc(0:60:2) --cycle;
+\node (a) at (1.80,1.55) {$\Psi_{RP}$};  
+\node (a) at (2.30,0.45) {$\phi$'};  
+\end{tikzpicture}
+\caption{El ángulo azimutal de las partículas en las coordenadas de momento $\phi $, el ángulo del plano de la reacción $ \Phi_{RP} $ y $\phi '$ es la resta del ángulo azimutal de las partículas y el ángulo del plano de la reacción y $  \mathbf{Q}  $ es el vector utilizado en el método estándar del ángulo de plano del evento.}
+\end{center}
+\end{figure}
+   La estimación del ángulo del plano de la reacción se llama ángulo del plano del evento, es posible calcular el ángulo del plano del evento con datos experimentales o simulaciones. En este caso, dado que todavía no tenemos datos experimentales, nos enfocamos solo en el método de simulación. Este método se denomina método estándar del ángulo del plano del evento, por lo que es posible estimar $ \Psi_ {RP} $. Prácticamente en este método medimos cómo se distribuyen las partículas y sus pesos en el plano transverso \cite{EPA-Method}. Entonces, definimos un vector bidimensional en el plano transverso $ \mathbf{Q} $, como se ve en la figura anterior.
+
+
+\begin{align}
+    Q_{n,x} &= \sum_{i}^{N} w_i \cos(n\phi_i) = |\mathbf{Q}_n| \cos(n\Psi_n)\nonumber\\
+        Q_{n,y} &= \sum_{i}^{N} w_i \sen(n\phi_i) = |\mathbf{Q}_{n}| \sen(n\Psi_n)\ \label{Qx,Qy}
+\end{align}
+
+\justify donde la suma va sobre todas las partículas $ i $ utilizadas en el cálculo del plano del evento. Donde $ \phi $, $ \Psi_ {RP} $ y $ w_i $ son el ángulo de azimutal de laboratorio de los pesos a utilizar, el ángulo del plano de la reacción y el peso de la partícula $ i $. El momento transverso es una opción común como peso, ya que aumenta linealmente como los coeficientes de la expansión de Fourier $ v_n (p_T, \eta) $ \cite{Flow-Method2}. 
+Como el vector $ Q_n $ en la ecuación (\ref{Qx,Qy}) es el mismo, podemos calcular la magnitud y dividir componente $ y $ por componente $ x $.
+
+\begin{align}
+    \frac{ Q_{n,y} }{Q_{n,x}} = \frac{\sen(n\Psi_n )}{\cos(n\Psi_n )} \nonumber\\
+\end{align}
+
+
+Resolviendo para $\Psi_n$ se obtiene:
+
+
+\begin{align}
+    \Psi_n &=   \frac{1}{n}\tan^{-1} \left[  \frac{  Q_{n,y} }{Q_{n,x}} \right] \nonumber   \\
+    &=   \frac{1}{n} \tan^{-1}\left[  \frac{  \sum_{i}^{N} w^{i}\sen(n\phi_i) }{ \sum_{i}^{N} w^{i} \cos(n\phi_i)} \right]   \label{eq:eventplaneangle}
+\end{align}
+
+Con la ecuación (\ref{eq:eventplaneangle}) podemos calcular el plano del evento para un detector si conocemos la orientación en el plano transverso y el peso. Es fácil de evaluar ya que conocemos las coordenadas de momento para cada partícula en todos los eventos. Este método se realiza evento por evento, por lo que cada evento tiene su propio ángulo del plano del evento determinado por este método. Sin embargo, calculamos este ángulo usando las partículas que alcanzan el detector.
+Para los detectores con granularidad\footnote[4]{ Granularidad hace referencia a un detector que tiene celdas del mismo tamaño distribuidas con la misma distancia de separación entre cada celda.} alta como el detector BeBe podemos usar la energía depositada por partícula o multiplicidad por celda como peso y el ángulo $ \phi $ es el ángulo azimutal de la $i$-ésima celda medida desde el centro
+del hodoscopio al centro de la celda. \cite{BeBe, Flow-Method2}.
+
+
+\subsubsection{Resolución del ángulo del plano del evento}
+En la práctica, el ángulo del plano de la reacción no es posible medirlo directamente en un experimento; en cambio, es común utilizar el ángulo del plano del evento que puede obtenerse mediante diferentes métodos experimentales como la correlación entre ángulos de flujo de conjuntos independientes de partículas. Sin embargo, en el caso de eventos simulados, es posible encontrar la resolución del plano del evento, comparando el ángulo del plano del evento (\ref{eq:eventplaneangle}) con el ángulo del plano de la reacción. Este ángulo está dado por la simulación de Monte Carlo para el armónico $ n $, en UrQMD el ángulo del plano de la reacción es fijo para todos los eventos con un valor de 0.
+La resolución del ángulo del plano del evento, en general, es:
+
+\begin{equation}
+    \mathcal{R}_{n} = \langle \cos[ n( \Psi_n - \Psi_{RP}  )] \rangle \label{eq:RES}
+\end{equation}
+El ángulo del plano del evento para el primer armónico  se calculó para el detector de BeBe utilizando la ecuación (\ref{eq:eventplaneangle}) y los resultados se presentan en el capítulo \ref{sec:resultados}.
+\section{Flujos de hadrones: Coeficientes de la expansión azimutal}
+
+
+
+Los flujos están definidos en la ecuación de la expansión azimutal  (\ref{distr})
+\begin{equation}
+    v_{n} = \langle \cos[n( \phi -\Psi_{RP}  )]\rangle 
+\end{equation}
+
+
+Dependiendo del coeficiente de la distribución de partículas (\ref{distr}) se analizan diferentes comportamientos del flujo de momentos. Como se puede apreciar en la imagen siguiente, el orden del flujo está relacionado al número de polos de la expansión de flujos de partículas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale= 0.5]{figures/flows.png}
+    \caption{Ilustración geométrica de los primeros 4 coeficientes de la expansión azimutal $v_{n}$ \cite{Flow-Method}.}
+    \label{fig:flowss}
+\end{figure}
+
+
+Es posible reescribir los coeficientes $v_{n}$ en términos de los momentos en el plano transverso,   Si el ángulo del plano de la reacción es cero, como es el caso del generador de eventos UrQMD. 
+\begin{align}
+ v_{1} &= \langle \cos( \phi) \rangle \qquad v_{2} = \langle \cos( 2\phi) \rangle
+  \end{align}
+  Debido a que $\phi$ es el ángulo azimutal en el espacio de momentos
+  \begin{align}
+      \cos(\theta) = \frac{p_{x}}{p_{T}}\qquad   \sen(\theta) = \frac{p_{y}}{p_{T}}
+  \end{align}
+Los flujos se pueden escribir en término de los momentos:
+\begin{align}
+        v_{1}  &= \Big\langle \frac{p_{x}}{p_{T}}  \Big\rangle 
+    \nonumber\\
+    v_{2} &=  \langle \cos( 2\phi) \rangle =  \langle \cos^{2}(\phi)-\sen^{2}(\phi) \rangle = 
+    \Big\langle \frac{p_{x}^{2} -p_{y}^{2} }{p_{T}^2}  \Big\rangle  \nonumber\\
+    v_{3} &=  \langle  \cos( 3\phi) \rangle =  \langle \cos(2\phi)\cos(\phi)-\sen(2\phi)\sen(\phi)    \rangle \nonumber\\
+    & =  \langle (\cos^{2}(\phi)-\sen^{2}(\phi))\cos(\phi) - 2\sen^{2}(\phi)\cos(\phi) \rangle \nonumber\\
+    & = \langle \cos^{3}(\phi)-3\sen^{2}(\phi))\cos(\phi)  \rangle \nonumber \\
+      & = \Big\langle \frac{p_{x}^{3} -3 p_{y}^{2}p_{x}}{p_{T}}  \Big\rangle
+  \end{align}
+
+
+Los dos primeros coeficientes son especialmente importantes en el análisis de flujos en colisiones de iones pesados no centrales. El coeficiente para el primer armónico $v_1 $ generalmente se llama flujo dirigido y representa un cambio general de la distribución en el plano transverso. Por otro lado, el segundo coeficiente armónico representa una elipse en la distribución transversal del momento. Siguiendo el mismo razonamiento, el tercer coeficiente armónico se denomina flujo triangular y así sucesivamente.

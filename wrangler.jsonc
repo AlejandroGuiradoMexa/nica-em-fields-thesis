@@ -1,0 +1,6 @@
+// Cloudflare deployment: serves site/ as static assets (no build step)
+{
+  "name": "nica-em-fields-thesis",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" }
+}
