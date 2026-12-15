@@ -10,6 +10,7 @@
   const math = el => { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false }); };
 
   const state = { A2: "profile", A3: "transverse", Ben: "9", Bwhen: "overlap", en: "9", sys: "Au", variant: "all", axis: "x", Dsys: "AuAu", Drings: "1-6" };
+  Object.assign(state, window.STATE0 || {});      // a page may start with other controls selected
 
   // Static figures of the check: plot id -> figure name for the current controls
   const STATIC = {
@@ -83,6 +84,7 @@
 
     let v0 = "live";
     try { v0 = new URLSearchParams(location.search).get("view") || localStorage.getItem("view") || "live"; } catch (e) {}
+    if (!document.querySelector("#view")) v0 = "live";      // a page without the Interactive/PDF switch
     setView(v0 === "root" ? "root" : "live");
     math(document.body);
   });
