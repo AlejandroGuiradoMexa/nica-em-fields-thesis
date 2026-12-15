@@ -1,4 +1,4 @@
-// Page logic shared by index.html and paper.html: loads data.json, fills the numbers in the text, draws the figures,
+// Page logic shared by index.html (article), cards.html and paper.html: loads data.json, fills the numbers in the text, draws the figures,
 // selects the thesis figures, and switches the figures of the check between interactive and static (PDF/SVG).
 // Each page defines S = { layout(extra), col, cfg, style } before loading this file.
 (function () {

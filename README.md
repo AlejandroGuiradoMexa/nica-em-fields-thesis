@@ -3,8 +3,8 @@
 My MSc thesis in Physics (Universidad de Sonora, MexNICA collaboration; in Spanish), its LaTeX source, and a web
 page that presents it in English together with an independent re-computation of its field results.
 
-Project page: https://thesis.alejandroguirado.com (`site/`, Cloudflare Worker `nica-em-fields-thesis`), with a
-second layout in the style of a paper at `/paper`.
+Project page: https://thesis.alejandroguirado.com (`site/`, Cloudflare Worker `nica-em-fields-thesis`), with two
+other layouts of the same material at `/cards` and `/paper`.
 
 ## What is here
 
@@ -15,7 +15,7 @@ second layout in the style of a paper at `/paper`.
 | `scripts/` | One run script per module, the reader of the thesis tables, the figure scripts and the site builder |
 | `data/thesis_readoff.json` | Values read by eye from the thesis figures, used only for the comparison |
 | `results/` | JSON output of every script, and the figures (`T_*`: original thesis figures, `X_*`: the check) |
-| `site/` | The two pages (`index.html`, `paper.html`), which read only `site/data.json` |
+| `site/` | The page (`index.html`, an article in the order of the thesis) and two earlier layouts of the same material (`cards.html`, `paper.html`); all read only `site/data.json` |
 | `tests/` | Unit tests of the check, run in CI |
 
 ## The thesis in one paragraph

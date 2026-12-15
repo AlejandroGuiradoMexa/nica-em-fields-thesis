@@ -1,4 +1,4 @@
-// Interactive figures shared by index.html (Web) and paper.html (Paper).
+// Interactive figures shared by index.html (article), cards.html (Web) and paper.html (Paper).
 // Each page passes its own style: S.layout(extra) -> Plotly layout, S.col -> named colours, S.cfg -> Plotly config.
 // Every number drawn comes from data.json, built by scripts/build_site.py from results/*.json.
 (function () {
