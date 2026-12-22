@@ -21,6 +21,14 @@ def f3(x):
     return f"{x:.3f}"
 
 
+def fv(v, d=4):
+    """v/c with enough decimals to show that it is below 1 (0.999956, never 1.0000)."""
+    if not 0 <= v < 1:
+        raise ValueError(f"v/c must be in [0, 1): {v}")
+    d = max(d, int(np.ceil(-np.log10(1 - v))) + 1)
+    return f"{v:.{d}f}"
+
+
 def sci(x, d=1):
     e = int(np.floor(np.log10(abs(x))))
     return f"{x / 10 ** e:.{d}f}×10<sup>{e}</sup>"
@@ -85,7 +93,7 @@ def summary(a, b, c, t):
                       for x, ce, k in zip(T["sqrt_s"], T["C_E"], keys)]
     s["pt_int"] = f"{pt * 79 / 5:.3f}"
 
-    s["kin-table"] = [[f"{r['sqrt_s']:g}", f"{r['v']:.4f}", f"{r['gamma']:.2f}", f"{r['au_thickness_fm']:.2f}", f"{r['crossing_time_fm']:.2f}"] for r in a["energies"]]
+    s["kin-table"] = [[f"{r['sqrt_s']:g}", fv(r['v']), f"{r['gamma']:.2f}", f"{r['au_thickness_fm']:.2f}", f"{r['crossing_time_fm']:.2f}"] for r in a["energies"]]
     s["peak-table"] = [[e, f3(th[e]["minbias"]), f3(pk[e]["all"]["minbias"]["peak"]), f3(pk[e]["spectators"]["minbias"]["peak"]),
                         f3(th[e]["0-5"]), f3(pk[e]["all"]["0-5"]["peak"]), f3(th[e]["12-16"]), f3(pk[e]["all"]["12-16"]["peak"]),
                         f"{th[e]['t_peak']:g}", s["cross"][e], s["fwhm"][e]] for e in EN]
