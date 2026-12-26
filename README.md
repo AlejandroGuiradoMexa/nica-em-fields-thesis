@@ -4,7 +4,7 @@ My MSc thesis in Physics (Universidad de Sonora, MexNICA collaboration; in Spani
 page that presents it in English together with an independent re-computation of its field results.
 
 Project page: https://thesis.alejandroguirado.com (`site/`, Cloudflare Worker `nica-em-fields-thesis`), with two
-other layouts of the same material at `/cards` and `/paper`.
+other layouts of the same material at `/collision`, `/cards` and `/paper`.
 
 ## What is here
 
@@ -16,7 +16,8 @@ other layouts of the same material at `/cards` and `/paper`.
 | `data/thesis_readoff.json` | Values read by eye from the thesis figures, used only for the comparison |
 | `results/` | JSON output of every script, and the figures (`T_*`: original thesis figures, `X_*`: the check) |
 | `site/` | The page (`index.html`, an article in the order of the thesis) and two earlier layouts of the same material (`cards.html`, `paper.html`); all read only `site/data.json` |
-| `tests/` | Unit tests of the check, run in CI |
+| `site/collision.*` | A scroll-through layout with a live 3D collision: `collision.physics.js` is the model of `src/nicafields` in JavaScript; the BeBe hits and the flow particles are labelled sketches |
+| `tests/` | Unit tests of the check, run in CI; `node tests/collision_port.mjs` compares the JavaScript model with the Python package |
 
 ## The thesis in one paragraph
 
